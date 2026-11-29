@@ -11,7 +11,7 @@ export default function LostItems() {
   useEffect(() => {
     const fetchLostItems = async () => {
       try {
-        const response = await fetch("http://localhost:5000/api/lost-items");
+        const response = await fetch("/api/lost-items");
         const data = await response.json();
         setItems(data);
       } catch (error) {

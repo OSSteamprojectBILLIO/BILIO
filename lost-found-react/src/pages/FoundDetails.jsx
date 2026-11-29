@@ -14,7 +14,7 @@ export default function FoundItemDetails() {
   useEffect(() => {
     async function fetchItem() {
       try {
-        const response = await fetch(`http://localhost:5000/api/found-items/${id}`);
+        const response = await fetch(`/api/found-items/${id}`);
         if (!response.ok) throw new Error("Item not found");
 
         const data = await response.json();
@@ -37,7 +37,7 @@ export default function FoundItemDetails() {
     setClaiming(true);
 
     try {
-      const response = await fetch(`http://localhost:5000/api/found-items/${id}/claim`, {
+      const response = await fetch(`/api/found-items/${id}/claim`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" }
       });
@@ -75,7 +75,7 @@ export default function FoundItemDetails() {
 
         {item.photo && (
           <img
-            src={`http://localhost:5000/uploads/${item.photo}`}
+            src={`/uploads/${item.photo}`}
             alt="Found item"
             className="details-image"
           />

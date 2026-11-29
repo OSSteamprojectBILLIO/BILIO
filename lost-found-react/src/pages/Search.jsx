@@ -13,7 +13,7 @@ export default function Search() {
   useEffect(() => {
     async function loadRecent() {
       try {
-        const res = await fetch("http://localhost:5000/api/search/recent");
+        const res = await fetch("/api/search/recent");
         const data = await res.json();
         setRecent(data);
       } catch (err) {
@@ -36,7 +36,7 @@ export default function Search() {
 
     try {
       const res = await fetch(
-        `http://localhost:5000/api/search?q=${text}`
+        `/api/search?q=${text}`
       );
       const data = await res.json();
       setItems(data);

@@ -46,7 +46,7 @@ export default function ReportFound() {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/found-items", {
+      const response = await fetch("/api/found-items", {
         method: "POST",
         headers: {
           "Content-Type": "application/json","Authorization": "Bearer " + localStorage.getItem("token") 
