@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./FoundItems.css";
+import { STATUS_LABEL } from "../constants/status";
 
 export default function FoundItems() {
   const [open, setOpen] = useState(false);
@@ -49,6 +50,7 @@ export default function FoundItems() {
     >
       <div className="found-card">
         <h3>{item.title}</h3>
+        <span className={`status-badge status-${item.status}`}>{STATUS_LABEL[item.status] || "모집 중"}</span>
         <p>{item.description}</p>
         <p><b>Location:</b> {item.location}</p>
         <p><b>Finder:</b> {item.name}</p>

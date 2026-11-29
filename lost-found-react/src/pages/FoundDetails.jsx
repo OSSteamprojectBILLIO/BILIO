@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import "./FoundDetails.css";
+import { STATUS_LABEL, NEXT_STATUS, NEXT_BUTTON_TEXT } from "../constants/status";
 
 export default function FoundItemDetails() {
   const { id } = useParams();
@@ -10,6 +11,7 @@ export default function FoundItemDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [claiming, setClaiming] = useState(false);
+  const [updating, setUpdating] = useState(false);
 
   useEffect(() => {
     async function fetchItem() {
@@ -58,6 +60,29 @@ export default function FoundItemDetails() {
     }
   }
 
+  // F3: 대여 상태 변경 (모집 중 → 대여 중 → 반납 완료)
+async function handleStatusChange() {
+  const next = NEXT_STATUS[item.status];
+  if (!next) return;
+
+  setUpdating(true);
+  try {
+    const response = await fetch(`/api/found-items/${id}/status`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: next }),
+    });
+
+    if (!response.ok) throw new Error("Failed to update status");
+
+    setItem({ ...item, status: next });
+  } catch (err) {
+    alert("상태를 바꾸지 못했어요. 잠시 후 다시 시도해 주세요.");
+  } finally {
+    setUpdating(false);
+  }
+}
+
   if (loading) return <p className="loading">Loading...</p>;
   if (error) return <p className="error">{error}</p>;
 
@@ -66,6 +91,8 @@ export default function FoundItemDetails() {
       <div className="details-card">
 
         <h2>{item.title}</h2>
+
+        <p className={`status-badge status-${item.status}`}>{STATUS_LABEL[item.status] || "모집 중"}</p>
 
         <p><strong>Description:</strong> {item.description}</p>
         <p><strong>Location:</strong> {item.location}</p>
@@ -81,6 +108,16 @@ export default function FoundItemDetails() {
           />
         )}
 
+        {NEXT_STATUS[item.status] && (
+          <button
+            className="status-btn"
+            onClick={handleStatusChange}
+            disabled={updating}
+          >
+            {updating ? "변경 중..." : NEXT_BUTTON_TEXT[item.status]}
+          </button>
+        )}
+        
         <button 
           className="claim-btn"
           onClick={handleClaim}
