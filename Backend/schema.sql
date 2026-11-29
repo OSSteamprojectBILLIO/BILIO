@@ -1,0 +1,36 @@
+-- BILIO DB schema
+-- 원본 Lost-and-found 레포에는 테이블 생성 SQL이 없어서 추가함
+-- 컬럼은 원본 controller의 INSERT/SELECT/UPDATE 쿼리를 기준으로 설계
+-- claimed는 원본 INSERT에서 값을 넣지 않으므로 DEFAULT FALSE로 지정
+--   (기본값이 없으면 목록 조회 WHERE claimed = FALSE에 새 글이 나오지 않음)
+
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE lost_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  description TEXT,
+  location VARCHAR(255),
+  phone VARCHAR(20),
+  reporter_name VARCHAR(100),
+  date_lost DATE,
+  claimed BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE found_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  description TEXT,
+  location VARCHAR(255),
+  date_found DATE,
+  phone VARCHAR(20),
+  claimed BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
