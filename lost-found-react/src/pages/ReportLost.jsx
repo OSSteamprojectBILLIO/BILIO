@@ -48,7 +48,7 @@ export default function ReportLost() {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/lost-items", {
+      const response = await fetch("/api/lost-items", {
             method: "POST",
                  headers: { 
                          "Content-Type": "application/json",

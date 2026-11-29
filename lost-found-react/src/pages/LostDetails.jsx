@@ -14,7 +14,7 @@ export default function LostItemDetails() {
   useEffect(() => {
     const fetchItem = async () => {
       try {
-        const response = await fetch(`http://localhost:5000/api/lost-items/${id}`);
+        const response = await fetch(`/api/lost-items/${id}`);
         const data = await response.json();
         setItem(data);
       } catch (error) {
@@ -33,7 +33,7 @@ export default function LostItemDetails() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/lost-items/${id}/claim`,
+        `/api/lost-items/${id}/claim`,
         {
           method: "PATCH",
           headers: {
@@ -70,7 +70,7 @@ export default function LostItemDetails() {
 
         {item.photo && (
           <img
-            src={`http://localhost:5000/uploads/${item.photo}`}
+            src={`/uploads/${item.photo}`}
             alt="Lost Item"
             className="details-image"
           />
