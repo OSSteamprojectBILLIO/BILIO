@@ -18,4 +18,49 @@ body {
 #root {
   width: 100%;
   min-height: 100vh;
+
+
+/* F3 대여 상태 표시 */
+.status-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 4px 0 8px;
+}
+
+.status-available {
+  background: #e3f2e1;
+  color: #2e7d32;
+}
+
+.status-renting {
+  background: #fff3cd;
+  color: #8a6d00;
+}
+
+.status-returned {
+  background: #e0e0e0;
+  color: #555555;
+}
+
+.status-btn {
+  display: block;
+  width: 100%;
+  margin: 12px 0 8px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #2e7d32;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.status-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 }
