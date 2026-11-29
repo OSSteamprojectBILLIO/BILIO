@@ -32,5 +32,10 @@ CREATE TABLE found_items (
   date_found DATE,
   phone VARCHAR(20),
   claimed BOOLEAN NOT NULL DEFAULT FALSE,
+  status VARCHAR(20) NOT NULL DEFAULT 'available',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- F3 대여 상태: 이미 테이블이 있는 DB에는 아래 명령으로 컬럼 추가
+-- ALTER TABLE found_items ADD COLUMN status VARCHAR(20) NOT NULL DEFAULT 'available';
+-- status 값: available(모집 중) / renting(대여 중) / returned(반납 완료)

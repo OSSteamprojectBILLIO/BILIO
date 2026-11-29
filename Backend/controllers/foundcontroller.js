@@ -57,3 +57,31 @@ exports.markFoundItemClaimed = async (req, res) => {
     res.status(500).json({ error: "Failed to update item" });
   }
 };
+
+// F3: 대여 상태 변경 (available → renting → returned)
+const ALLOWED_STATUS = ["available", "renting", "returned"];
+
+exports.updateFoundItemStatus = async (req, res) => {
+  const { status } = req.body;
+
+  // 정해진 세 가지 값이 아니면 400
+  if (ALLOWED_STATUS.includes(status) === false) {
+    return res.status(400).json({ error: "Invalid status" });
+  }
+
+  try {
+    const [result] = await pool.query(
+      "UPDATE found_items SET status = ? WHERE id = ?",
+      [status, req.params.id]
+    );
+
+    // 해당 id의 글이 없으면 404
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ error: "Item not found" });
+    }
+
+    res.json({ message: "Status updated", status });
+  } catch (err) {
+    res.status(500).json({ error: "Failed to update status" });
+  }
+};
