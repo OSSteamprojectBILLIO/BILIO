@@ -5,7 +5,8 @@ const {
   getFoundItems,
   addFoundItem,
   getFoundItemById,
-  markFoundItemClaimed
+  markFoundItemClaimed,
+  updateFoundItemStatus
 } = require("../controllers/foundcontroller");
 
 // Routes
@@ -15,5 +16,8 @@ router.get("/:id", getFoundItemById);
 
 // NEW: mark claimed
 router.patch("/:id/claim", markFoundItemClaimed);
+
+// F3: 대여 상태 변경
+router.patch("/:id/status", updateFoundItemStatus);
 
 module.exports = router;
