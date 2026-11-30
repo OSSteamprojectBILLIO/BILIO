@@ -1,4 +1,4 @@
-# BILIO (빌리오) 🤝
+# BILIO (빌리오) 
 
 > 한동대 학생끼리 필요한 물건을 **빌리고 빌려주는** 웹 서비스
 > 오픈소스 스튜디오 팀 프로젝트 · 팀 **빵빵이들**
@@ -8,7 +8,7 @@
 
 ---
 
-## 🔗 배포 주소
+## 배포 주소
 
 | 구분 | 주소 |
 |---|---|
@@ -19,7 +19,7 @@
 
 ---
 
-## 📦 원본 오픈소스
+## 원본 오픈소스
 
 - 원본 저장소: [Shivani-pandey04/Lost-and-found](https://github.com/Shivani-pandey04/Lost-and-found)
 - 라이선스: MIT License (원본 [LICENSE](./LICENSE) 파일 유지)
@@ -33,7 +33,7 @@
 
 ---
 
-## 🛠 기술 스택
+## 기술 스택
 
 | 구분 | 사용 기술 |
 |---|---|
@@ -44,7 +44,7 @@
 
 ---
 
-## ✨ 현재 기능
+## 현재 기능
 
 - 물건 글 등록 · 목록 · 상세 보기
 - 키워드 검색, 회원가입 · 로그인 (JWT)
@@ -61,7 +61,7 @@
 
 ---
 
-## ▶️ 실행 방법
+## 실행 방법
 
 ### 1. 프론트엔드
 
@@ -98,7 +98,7 @@ ALTER TABLE found_items ADD COLUMN status VARCHAR(20) NOT NULL DEFAULT 'availabl
 
 ---
 
-## 🔌 API
+## API
 
 | Method | 주소 | 설명 |
 |---|---|---|
@@ -124,7 +124,7 @@ curl -X PATCH https://bilio-production.up.railway.app/api/found-items/1/status \
 
 ---
 
-## 📝 원본에서 바꾼 내용
+## 원본에서 바꾼 내용
 
 | PR | 작성자 | 내용 | 이유 |
 |---|---|---|---|
@@ -135,7 +135,7 @@ curl -X PATCH https://bilio-production.up.railway.app/api/found-items/1/status \
 
 ---
 
-## ⚠️ 알려진 한계 (원본 코드에서 확인)
+## 알려진 한계 (원본 코드에서 확인)
 
 - 등록할 때 이름을 입력해도 저장되지 않아 상세 화면에 `Not provided`로 표시됨
 - 날짜가 `2026-11-29T00:00:00.000Z` 형식 그대로 표시됨
@@ -143,7 +143,7 @@ curl -X PATCH https://bilio-production.up.railway.app/api/found-items/1/status \
 
 ---
 
-## 🗓 앞으로 계획
+## 앞으로 계획
 
 | 주차 | 목표 |
 |---|---|
@@ -163,6 +163,6 @@ curl -X PATCH https://bilio-production.up.railway.app/api/found-items/1/status \
 
 ---
 
-## 🤖 AI 도구 활용
+## AI 도구 활용
 
 일부 코드와 문서(README 포함) 초안 작성에 Claude를 활용했습니다. 실행, 테스트, 배포 설정, 커밋, PR, 리뷰는 팀원이 직접 진행했습니다. 자세한 내용은 설계 보고서에 기록했습니다.
