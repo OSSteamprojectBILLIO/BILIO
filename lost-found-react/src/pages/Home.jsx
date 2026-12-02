@@ -38,7 +38,8 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="mt-4">
+            {/* Browse Items 버튼 중앙 정렬 */}
+            <div className="mt-4 text-center">
               <Link
                 className="btn home-btn-secondary"
                 to="/search"
@@ -46,6 +47,7 @@ export default function Home() {
                 Browse Items
               </Link>
             </div>
+
           </div>
         </div>
       </section>

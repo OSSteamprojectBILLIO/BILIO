@@ -1,22 +1,22 @@
 
 .home-container {
   width: 100%;
-  background-color: #F6F4EB;
   min-height: calc(100vh - 120px);
-  padding: 60px 0;
-
+  padding: 60px 20px;
+  background-color: #F6F4EB;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .hero {
+  width: 100%;
   max-width: 900px;
   margin: 0 auto;
 }
 
 .home-card {
-  background-color: #fff;
+  background-color: #ffffff;
   border-radius: 20px;
 }
 
@@ -27,45 +27,52 @@
 }
 
 .home-description {
-  color: #555;
+  color: #555555;
   font-size: 1.1rem;
   line-height: 1.8;
   margin-bottom: 25px;
 }
 
-.home-btn {
-  background-color: #749BC2;
-  color: #fff;
+.home-btn.btn {
+  display: inline-block;
+  width: 100%;
+  background-color: #749BC2 !important;
+  color: #ffffff !important;
+  border: 1px solid #749BC2 !important;
   padding: 12px 20px;
   border-radius: 10px;
   font-weight: 700;
   font-size: 1rem;
-  transition: 0.2s ease;
   text-decoration: none;
+  transition: 0.2s ease;
 }
 
-.home-btn:hover {
-  background-color: #5c87a8;
-  color: #fff;
+.home-btn.btn:hover {
+  background-color: #5c87a8 !important;
+  border-color: #5c87a8 !important;
+  color: #ffffff !important;
 }
 
-.home-btn-secondary {
-  background-color: #a0c8e0;
-  color: #333;
+.home-btn-secondary.btn {
+  display: inline-block;
+  background-color: #a0c8e0 !important;
+  color: #333333 !important;
+  border: 1px solid #a0c8e0 !important;
   padding: 12px 28px;
   border-radius: 10px;
   font-weight: 700;
   text-decoration: none;
 }
 
-.home-btn-secondary:hover {
-  background-color: #8db6ce;
-  color: #333;
+.home-btn-secondary.btn:hover {
+  background-color: #8db6ce !important;
+  border-color: #8db6ce !important;
+  color: #333333 !important;
 }
 
 @media (max-width: 575.98px) {
   .home-container {
-    padding: 35px 0;
+    padding: 35px 15px;
   }
 
   .home-description {
