@@ -18,6 +18,9 @@ const authRoutes = require("./routes/auth");
 app.use("/api/auth", authRoutes);
 const searchRoutes = require("./routes/search");
 app.use("/api/search", searchRoutes);
+// F2: 카카오 장소 검색 (서버가 대신 호출)
+const placesRoutes = require("./routes/places");
+app.use("/api/places", placesRoutes);
 
 
 const pool = require("./db");
@@ -43,8 +46,3 @@ app.get("/", (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
-
-
-
-
-
