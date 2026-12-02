@@ -1,91 +1,131 @@
+
+import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
 export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
+  const [isOpen, setIsOpen] = useState(false);
 
-  // Get username from localStorage
   const username = localStorage.getItem("username");
   const token = localStorage.getItem("token");
 
-  // Logout function
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     localStorage.removeItem("username");
     localStorage.removeItem("userId");
 
+    setIsOpen(false);
     navigate("/login");
   };
 
+  const closeMenu = () => {
+    setIsOpen(false);
+  };
+
+  const isActive = (path) =>
+    location.pathname === path ? "active" : "";
+
   return (
-    <header className="navbar-wrapper">
-      <div className="navbar">
-        <h1 className="logo">Lost & Found Portal</h1>
+    <header className="bilio-navbar-wrapper">
+      <nav className="navbar navbar-expand-md bilio-navbar">
+        <div className="container">
+          <Link className="navbar-brand bilio-logo" to="/" onClick={closeMenu}>
+            BILIO
+          </Link>
 
-        <nav>
-          <ul>
-            <li>
-              <Link
-                to="/"
-                className={location.pathname === "/" ? "active" : ""}
-              >
-                Home
-              </Link>
-            </li>
+          <button
+            className="navbar-toggler"
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-controls="bilioNavbar"
+            aria-expanded={isOpen}
+            aria-label="메뉴 열기"
+          >
+            <span className="navbar-toggler-icon"></span>
+          </button>
 
-            <li>
-              <Link
-                to="/search"
-                className={location.pathname === "/search" ? "active" : ""}
-              >
-                Search
-              </Link>
-            </li>
-
-            <li>
-              <Link
-                to="/lost-items"
-                className={location.pathname === "/lost-items" ? "active" : ""}
-              >
-                Lost Item
-              </Link>
-            </li>
-
-            <li>
-              <Link
-                to="/found-items"
-                className={location.pathname === "/found-items" ? "active" : ""}
-              >
-                Found Item
-              </Link>
-            </li>
-
-            {/* 🔥 If logged in → show username + Logout */}
-            {token ? (
-              <>
-                <li className="nav-username">👤 {username}</li>
-                <li>
-                  <button className="logout-btn" onClick={handleLogout}>
-                    Logout
-                  </button>
-                </li>
-              </>
-            ) : (
-              /* 🔥 If NOT logged in → show Login */
-              <li>
+          <div
+            className={`collapse navbar-collapse ${
+              isOpen ? "show" : ""
+            }`}
+            id="bilioNavbar"
+          >
+            <ul className="navbar-nav ms-auto align-items-md-center">
+              <li className="nav-item">
                 <Link
-                  to="/login"
-                  className={location.pathname === "/login" ? "active" : ""}
+                  to="/"
+                  className={`nav-link ${isActive("/")}`}
+                  onClick={closeMenu}
                 >
-                  Login
+                  Home
                 </Link>
               </li>
-            )}
-          </ul>
-        </nav>
-      </div>
+
+              <li className="nav-item">
+                <Link
+                  to="/search"
+                  className={`nav-link ${isActive("/search")}`}
+                  onClick={closeMenu}
+                >
+                  Search
+                </Link>
+              </li>
+
+              <li className="nav-item">
+                <Link
+                  to="/lost-items"
+                  className={`nav-link ${isActive("/lost-items")}`}
+                  onClick={closeMenu}
+                >
+                  Lost Item
+                </Link>
+              </li>
+
+              <li className="nav-item">
+                <Link
+                  to="/found-items"
+                  className={`nav-link ${isActive("/found-items")}`}
+                  onClick={closeMenu}
+                >
+                  Found Item
+                </Link>
+              </li>
+
+              {token ? (
+                <>
+                  <li className="nav-item">
+                    <span className="nav-link bilio-username">
+                      👤 {username}
+                    </span>
+                  </li>
+
+                  <li className="nav-item">
+                    <button
+                      className="btn bilio-logout-btn"
+                      onClick={handleLogout}
+                    >
+                      Logout
+                    </button>
+                  </li>
+                </>
+              ) : (
+                <li className="nav-item">
+                  <Link
+                    to="/login"
+                    className={`nav-link ${isActive("/login")}`}
+                    onClick={closeMenu}
+                  >
+                    Login
+                  </Link>
+                </li>
+              )}
+            </ul>
+          </div>
+        </div>
+      </nav>
     </header>
   );
 }

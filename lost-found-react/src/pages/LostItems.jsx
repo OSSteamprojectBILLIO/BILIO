@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./LostItems.css";
@@ -25,49 +26,87 @@ export default function LostItems() {
   }, []);
 
   return (
-    <div className="lost-page">
+    <main className="lost-page container py-5">
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <h2 className="lost-title fw-bold mb-0">Lost Items</h2>
 
-      <h2 className="lost-title">Lost Items</h2>
+        <div className="dropdown">
+          <button
+            type="button"
+            className="btn btn-primary dropdown-toggle"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+          >
+            New Query
+          </button>
 
-      {loading && <p>Loading items...</p>}
-
-      <div className="lost-items-container">
-        
-
-        {!loading &&
-        items.map((item) => (
-        <Link
-          to={`/lost/${item.id}`}
-             key={item.id}
-            className="lost-card-link"
-    >
-              <div className="lost-card">
-               <h3>{item.title}</h3>
-                <p>{item.description}</p>
-
-                 <p><strong>Location:</strong> {item.location}</p>
-                   <p><strong>Owner:</strong> {item.name}</p>
-                     <p><strong>Date:</strong> {item.date_lost}</p>
-              </div>
-         </Link>
-  ))
-}
-
+          {open && (
+            <ul className="dropdown-menu show">
+              <li>
+                <Link
+                  className="dropdown-item"
+                  to="/report-lost"
+                  onClick={() => setOpen(false)}
+                >
+                  Report Lost Item
+                </Link>
+              </li>
+            </ul>
+          )}
+        </div>
       </div>
 
-      {/* Dropdown */}
-      <div className="dropdown">
-        <button className="dropbtn" onClick={() => setOpen(!open)}>
-          New Query ▼
-        </button>
-
-        {open && (
-          <div className="dropdown-content">
-            <Link to="/report-lost">Report Lost Item</Link>
+      {loading && (
+        <div className="text-center py-5">
+          <div className="spinner-border text-primary" role="status">
+            <span className="visually-hidden">Loading...</span>
           </div>
-        )}
-      </div>
+          <p className="text-muted mt-3">Loading items...</p>
+        </div>
+      )}
 
-    </div>
+      {!loading && items.length === 0 && (
+        <div className="alert alert-light text-center py-5">
+          No lost items have been reported yet.
+        </div>
+      )}
+
+      {!loading && items.length > 0 && (
+        <div className="row g-4">
+          {items.map((item) => (
+            <div className="col-12 col-md-6 col-lg-4" key={item.id}>
+              <Link
+                to={`/lost/${item.id}`}
+                className="text-decoration-none text-reset"
+              >
+                <div className="card h-100 shadow-sm lost-bootstrap-card">
+                  <div className="card-body">
+                    <h5 className="card-title fw-bold mb-3">
+                      {item.title}
+                    </h5>
+
+                    <p className="card-text text-muted mb-4">
+                      {item.description}
+                    </p>
+
+                    <div className="border-top pt-3">
+                      <p className="mb-2">
+                        <strong>Location:</strong> {item.location}
+                      </p>
+                      <p className="mb-2">
+                        <strong>Owner:</strong> {item.name}
+                      </p>
+                      <p className="mb-0">
+                        <strong>Date:</strong> {item.date_lost}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            </div>
+          ))}
+        </div>
+      )}
+    </main>
   );
 }

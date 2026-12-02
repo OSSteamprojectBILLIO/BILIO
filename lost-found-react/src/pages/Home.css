@@ -1,61 +1,81 @@
+
 .home-container {
   width: 100%;
-  background-color: #F6F4EB;
   min-height: calc(100vh - 120px);
-  padding: 60px 0;
-  
+  padding: 60px 20px;
+  background-color: #F6F4EB;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .hero {
-  text-align: center;
   width: 100%;
-  max-width: 900px; 
-  margin: 0 auto;   
+  max-width: 900px;
+  margin: 0 auto;
 }
 
-.hero h2 {
+.home-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+}
+
+.home-title {
   color: #749BC2;
-  font-size: 2.4rem;   
-  margin-bottom: 15px;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  margin-bottom: 20px;
 }
 
-.hero p {
-  color: #555;
+.home-description {
+  color: #555555;
   font-size: 1.1rem;
+  line-height: 1.8;
   margin-bottom: 25px;
 }
 
-.cta-row {
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-  margin: 18px 0 30px 0;
-  flex-wrap: wrap;
-}
-
-.btn {
-  background-color: #749BC2;
-  color: #fff;
-  padding: 12px 28px; 
+.home-btn.btn {
+  display: inline-block;
+  width: 100%;
+  background-color: #749BC2 !important;
+  color: #ffffff !important;
+  border: 1px solid #749BC2 !important;
+  padding: 12px 20px;
   border-radius: 10px;
-  text-decoration: none;
   font-weight: 700;
-  font-size: 1rem; 
-  transition: 0.2s ease; 
+  font-size: 1rem;
+  text-decoration: none;
+  transition: 0.2s ease;
 }
 
-.btn:hover {
-  background-color: #5c87a8; 
+.home-btn.btn:hover {
+  background-color: #5c87a8 !important;
+  border-color: #5c87a8 !important;
+  color: #ffffff !important;
 }
 
-.btn.secondary {
-  background-color: #a0c8e0;
-  color: #333;
+.home-btn-secondary.btn {
+  display: inline-block;
+  background-color: #a0c8e0 !important;
+  color: #333333 !important;
+  border: 1px solid #a0c8e0 !important;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
 }
 
-.btn.secondary:hover {
-  background-color: #8db6ce; 
+.home-btn-secondary.btn:hover {
+  background-color: #8db6ce !important;
+  border-color: #8db6ce !important;
+  color: #333333 !important;
+}
+
+@media (max-width: 575.98px) {
+  .home-container {
+    padding: 35px 15px;
+  }
+
+  .home-description {
+    font-size: 1rem;
+  }
 }
