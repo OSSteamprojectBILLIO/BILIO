@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./FoundItems.css";
@@ -14,12 +15,13 @@ export default function FoundItems() {
     async function fetchItems() {
       try {
         const response = await fetch("/api/found-items");
+
         if (!response.ok) {
           throw new Error("Failed to fetch items.");
         }
 
         const data = await response.json();
-        setFoundItems(data); // Set real fetched data
+        setFoundItems(data);
       } catch (err) {
         setError("Failed to load found items.");
       } finally {
@@ -31,48 +33,99 @@ export default function FoundItems() {
   }, []);
 
   return (
-    <div className="found-page">
+    <main className="found-page container py-5">
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <h2 className="found-title fw-bold mb-0">Found Items</h2>
 
-      <h2 className="found-title">Found Items</h2>
+        <div className="dropdown">
+          <button
+            type="button"
+            className="btn btn-primary dropdown-toggle"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+          >
+            New Query
+          </button>
 
-      {/* Loading State */}
-      {loading && <p style={{ textAlign: "center" }}>Loading...</p>}
-
-      {/* Error State */}
-      {error && <p style={{ textAlign: "center", color: "red" }}>{error}</p>}
-
-      <div className="found-items-container">
-  {foundItems.map((item) => (
-    <Link
-      to={`/found/${item.id}`}
-      key={item.id}
-      className="found-card-link"
-    >
-      <div className="found-card">
-        <h3>{item.title}</h3>
-        <span className={`status-badge status-${item.status}`}>{STATUS_LABEL[item.status] || "모집 중"}</span>
-        <p>{item.description}</p>
-        <p><b>Location:</b> {item.location}</p>
-        <p><b>Finder:</b> {item.name}</p>
-        <p><b>Date:</b> {item.date_found}</p>
+          {open && (
+            <ul className="dropdown-menu show">
+              <li>
+                <Link
+                  className="dropdown-item"
+                  to="/report-found"
+                  onClick={() => setOpen(false)}
+                >
+                  Report Found Item
+                </Link>
+              </li>
+            </ul>
+          )}
+        </div>
       </div>
-    </Link>
-  ))}
-</div>
 
-
-      {/* Dropdown */}
-      <div className="dropdown">
-        <button className="dropbtn" onClick={() => setOpen(!open)}>
-          New Query ▼
-        </button>
-
-        {open && (
-          <div className="dropdown-content">
-            <Link to="/report-found">Report Found Item</Link>
+      {loading && (
+        <div className="text-center py-5">
+          <div className="spinner-border text-primary" role="status">
+            <span className="visually-hidden">Loading...</span>
           </div>
-        )}
-      </div>
-    </div>
+          <p className="text-muted mt-3">Loading items...</p>
+        </div>
+      )}
+
+      {!loading && error && (
+        <div className="alert alert-danger text-center">
+          {error}
+        </div>
+      )}
+
+      {!loading && !error && foundItems.length === 0 && (
+        <div className="alert alert-light text-center py-5">
+          No found items have been reported yet.
+        </div>
+      )}
+
+      {!loading && !error && foundItems.length > 0 && (
+        <div className="row g-4">
+          {foundItems.map((item) => (
+            <div className="col-12 col-md-6 col-lg-4" key={item.id}>
+              <Link
+                to={`/found/${item.id}`}
+                className="text-decoration-none text-reset"
+              >
+                <div className="card h-100 shadow-sm found-bootstrap-card">
+                  <div className="card-body">
+                    <div className="d-flex justify-content-between align-items-start gap-2 mb-3">
+                      <h5 className="card-title fw-bold mb-0">
+                        {item.title}
+                      </h5>
+
+                      <span className={`badge status-badge status-${item.status}`}>
+                        {STATUS_LABEL[item.status] || "모집 중"}
+                      </span>
+                    </div>
+
+                    <p className="card-text text-muted mb-4">
+                      {item.description}
+                    </p>
+
+                    <div className="border-top pt-3">
+                      <p className="mb-2">
+                        <strong>Location:</strong> {item.location}
+                      </p>
+                      <p className="mb-2">
+                        <strong>Finder:</strong> {item.name}
+                      </p>
+                      <p className="mb-0">
+                        <strong>Date:</strong> {item.date_found}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            </div>
+          ))}
+        </div>
+      )}
+    </main>
   );
 }
