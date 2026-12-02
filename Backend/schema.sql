@@ -31,6 +31,10 @@ CREATE TABLE found_items (
   location VARCHAR(255),
   date_found DATE,
   phone VARCHAR(20),
+  name VARCHAR(100),
+  type VARCHAR(20) NOT NULL DEFAULT 'lend',
+  category VARCHAR(20) NOT NULL DEFAULT 'etc',
+  urgent BOOLEAN NOT NULL DEFAULT FALSE,
   claimed BOOLEAN NOT NULL DEFAULT FALSE,
   status VARCHAR(20) NOT NULL DEFAULT 'available',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
@@ -39,3 +43,8 @@ CREATE TABLE found_items (
 -- F3 대여 상태: 이미 테이블이 있는 DB에는 아래 명령으로 컬럼 추가
 -- ALTER TABLE found_items ADD COLUMN status VARCHAR(20) NOT NULL DEFAULT 'available';
 -- status 값: available(모집 중) / renting(대여 중) / returned(반납 완료)
+
+-- BILIO 글 정보 (14주차): 이미 테이블이 있는 DB에는 아래 명령으로 컬럼 추가
+-- ALTER TABLE found_items ADD COLUMN name VARCHAR(100), ADD COLUMN type VARCHAR(20) NOT NULL DEFAULT 'lend', ADD COLUMN category VARCHAR(20) NOT NULL DEFAULT 'etc', ADD COLUMN urgent BOOLEAN NOT NULL DEFAULT FALSE;
+-- type 값: borrow(빌려주세요) / lend(빌려줄게요) / share(나눔)
+-- category 값: charger(충전기·전자기기) / medicine(상비약) / sports(체육용품) / study(문구·학습) / etc(기타)
