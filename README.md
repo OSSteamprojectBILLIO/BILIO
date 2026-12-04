@@ -52,9 +52,10 @@
   - 홈의 [빌려주세요] 버튼으로 들어오면 유형이 미리 선택됨, 로그인한 사람 이름이 미리 채워짐
   - 필수값 · 연락처 검사 (화면과 서버 모두)
 - **물건 목록 · 검색 · 상세**: 같은 카드 모양으로 유형 · 종류 · 급해요 · 대여 상태 표시, 급해요 글은 왼쪽 빨간 줄
+- **목록 필터 (F3-2)**: 유형 · 종류 · 급해요만 · 모집 중만, 고른 조건은 주소(`?type=borrow&urgent=true`)에 남음
 - **홈**: 서비스 소개와 방금 올라온 글 4개
 - **대여 상태 변경 (F3)**: 상세 화면에서 단계(모집 중 → 대여 중 → 반납 완료)를 보여주고 버튼으로 다음 단계로 변경
-- **장소 검색 API (F2)**: 서버가 카카오 로컬 API를 대신 호출 (키는 서버 환경변수에만 저장)
+- **장소 검색 API (F2)**: 서버가 카카오 로컬 API를 대신 호출 (키는 서버 환경변수에만 저장), 결과 0개 · 키 오류 · 5초 시간 초과 · 연결 실패 처리
 - 회원가입 · 로그인 (JWT), 글 내리기
 
 | DB 값 (`type`) | 화면 표시 |
@@ -113,7 +114,7 @@ ALTER TABLE found_items ADD COLUMN name VARCHAR(100), ADD COLUMN type VARCHAR(20
 
 | Method | 주소 | 설명 |
 |---|---|---|
-| GET | `/api/found-items` | 글 목록 |
+| GET | `/api/found-items` | 글 목록 (필터: `type`, `category`, `urgent=true`, `status`) |
 | POST | `/api/found-items` | 글 등록 (유형 · 종류 · 급해요 포함, 입력값 검사) |
 | GET | `/api/found-items/:id` | 글 상세 |
 | PATCH | `/api/found-items/:id/claim` | 글 내리기 (원본 Claim 기능) |
@@ -135,6 +136,8 @@ curl -X PATCH https://bilio-production.up.railway.app/api/found-items/1/status \
 - `available` / `renting` / `returned` 외의 값 → `400 Invalid status`
 - 없는 글 번호 → `404 Item not found`
 - 순서를 건너뛰는 변경 (예: 모집 중 → 반납 완료) → `400 Invalid status change`
+- 목록 필터에 없는 값 (예: `?type=food`) → `400 Invalid type`
+- 장소 검색: 결과 0개 → `200 []`, 카카오 키 오류 → `502`, 5초 넘게 응답 없음 → `504`
 
 ---
 
@@ -151,6 +154,7 @@ curl -X PATCH https://bilio-production.up.railway.app/api/found-items/1/status \
 | #7 | 방하영 | BILIO 글쓰기 폼 | 유형 · 종류 · 급해요를 화면에서 입력하도록 |
 | #8 | 방서희 | Bootstrap 반응형 UI (메뉴, 홈, 목록 카드) | 휴대폰 · 태블릿 · PC 모두에서 보기 좋게 |
 | #9 | 방하영 | 화면 전체 한국어 통일, 글쓰기 · 목록 하나로 정리, 공통 카드 · 배지 컴포넌트, 검색을 BILIO 글만으로, 전체 디자인 정리 (색 · 글꼴 · 화면 배치) | 영어 · 한국어가 섞이고 분실물 화면이 남아 있어 서비스가 하나로 보이지 않았음, 화면마다 모양이 제각각이었음 |
+| #10 | 방하영 | 목록 필터 (서버 조건 + 화면 버튼), 장소 검색 시간 제한 · 예외 정리 | 원하는 글만 빨리 찾도록 (F3-2), 카카오가 느리거나 실패해도 서버가 멈추지 않도록 |
 
 ---
 
@@ -166,7 +170,7 @@ curl -X PATCH https://bilio-production.up.railway.app/api/found-items/1/status \
 
 | 주차 | 목표 |
 |---|---|
-| 14주차 | 글쓰기 장소 검색 · 지도 표시 (F2 화면), 유형 · 급해요 · 상태 필터 (F3-2), 멘토링 피드백 반영 |
+| 14주차 | 상세 화면 지도 표시 (F2 화면), 멘토링 피드백 반영 |
 | 15주차 | 통합 테스트, 오류 수정, 최종 배포 |
 
 카카오 REST API 키는 화면 코드에 넣지 않고 서버 환경변수(`KAKAO_REST_KEY`)로만 관리합니다.

@@ -4,5 +4,123 @@
   justify-content: space-between;
   align-items: flex-end;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
+}
+
+.filter-reset {
+  border: none;
+  background: none;
+  padding: 0;
+  margin-left: 10px;
+  color: var(--bilio-main);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- F3-2 필터 ---------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 14px 0 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--bilio-line);
+}
+
+.filter-types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-chip {
+  border: 1.5px solid var(--bilio-line);
+  background-color: #ffffff;
+  color: var(--bilio-muted);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.filter-chip:hover {
+  border-color: #c9bfae;
+  color: var(--bilio-text);
+}
+
+/* 고른 유형은 목록 태그와 같은 색 */
+.filter-chip.selected {
+  background-color: var(--bilio-main);
+  border-color: var(--bilio-main);
+  color: #ffffff;
+}
+
+.filter-chip-borrow.selected {
+  background-color: var(--bilio-brown-soft);
+  border-color: #b08968;
+  color: #7a4e2d;
+}
+
+.filter-chip-lend.selected {
+  background-color: var(--bilio-main-soft);
+  border-color: var(--bilio-main);
+  color: #3f5e3c;
+}
+
+.filter-chip-share.selected {
+  background-color: #f6edd3;
+  border-color: #c9a94a;
+  color: #7a5f12;
+}
+
+.filter-chip:focus-visible {
+  outline: 3px solid rgba(79, 107, 76, 0.3);
+  outline-offset: 1px;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.filter-select {
+  width: auto;
+  min-width: 150px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.filter-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filter-check .form-check-input {
+  margin: 0;
+}
+
+/* 필터를 바꿔서 다시 불러오는 동안 살짝 흐리게 */
+.is-updating {
+  opacity: 0.55;
+}
+
+@media (max-width: 575px) {
+  .filter-options {
+    width: 100%;
+  }
+
+  .filter-select {
+    flex: 1;
+  }
 }

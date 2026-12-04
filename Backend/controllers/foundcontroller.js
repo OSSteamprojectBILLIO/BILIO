@@ -1,9 +1,54 @@
 const pool = require("../db");
 
-// GET all found items
+// BILIO 글 유형·종류·대여 상태 (DB에는 영어 코드, 화면에는 한국어로 표시)
+const ALLOWED_TYPES = ["borrow", "lend", "share"]; // 빌려주세요 / 빌려줄게요 / 나눔
+const ALLOWED_CATEGORIES = ["charger", "medicine", "sports", "study", "etc"]; // 충전기·전자기기 / 상비약 / 체육용품 / 문구·학습 / 기타
+const ALLOWED_STATUS = ["available", "renting", "returned"]; // 모집 중 / 대여 중 / 반납 완료
+
+// GET found items (F3-2 필터)
+// 예: /api/found-items?type=borrow&category=charger&urgent=true&status=available
+// 조건을 안 주면 전체 목록, 주면 그 조건에 맞는 글만
 exports.getFoundItems = async (req, res) => {
+  const { type, category, urgent, status } = req.query;
+
+  const where = ["claimed = FALSE"];
+  const values = [];
+
+  if (type) {
+    if (ALLOWED_TYPES.includes(type) === false) {
+      return res.status(400).json({ error: "Invalid type" });
+    }
+    where.push("type = ?");
+    values.push(type);
+  }
+
+  if (category) {
+    if (ALLOWED_CATEGORIES.includes(category) === false) {
+      return res.status(400).json({ error: "Invalid category" });
+    }
+    where.push("category = ?");
+    values.push(category);
+  }
+
+  // 급해요만 보기 (urgent=true 일 때만 거름)
+  if (urgent === "true") {
+    where.push("urgent = TRUE");
+  }
+
+  if (status) {
+    if (ALLOWED_STATUS.includes(status) === false) {
+      return res.status(400).json({ error: "Invalid status" });
+    }
+    where.push("status = ?");
+    values.push(status);
+  }
+
   try {
-    const [rows] = await pool.query("SELECT * FROM found_items WHERE claimed = FALSE ORDER BY id DESC");
+    // 값은 ?로 따로 넘겨서 SQL 인젝션을 막음
+    const [rows] = await pool.query(
+      `SELECT * FROM found_items WHERE ${where.join(" AND ")} ORDER BY id DESC`,
+      values
+    );
     res.json(rows);
   } catch (err) {
     res.status(500).json({ error: "Failed to fetch found items" });
@@ -27,10 +72,6 @@ exports.getFoundItemById = async (req, res) => {
     res.status(500).json({ error: "Failed to fetch item" });
   }
 };
-
-// BILIO 글 유형·종류 (DB에는 영어 코드, 화면에는 한국어로 표시)
-const ALLOWED_TYPES = ["borrow", "lend", "share"]; // 빌려주세요 / 빌려줄게요 / 나눔
-const ALLOWED_CATEGORIES = ["charger", "medicine", "sports", "study", "etc"]; // 충전기·전자기기 / 상비약 / 체육용품 / 문구·학습 / 기타
 
 // ADD found item (BILIO: 이름 저장 + 글 유형·종류·급해요 + 입력 검사)
 exports.addFoundItem = async (req, res) => {
@@ -92,7 +133,6 @@ exports.markFoundItemClaimed = async (req, res) => {
 };
 
 // F3: 대여 상태 변경 (available → renting → returned 순서만 허용)
-const ALLOWED_STATUS = ["available", "renting", "returned"];
 const NEXT_STATUS = { available: "renting", renting: "returned" };
 
 exports.updateFoundItemStatus = async (req, res) => {
