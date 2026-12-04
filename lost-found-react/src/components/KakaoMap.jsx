@@ -70,7 +70,7 @@ export default function KakaoMap({ location }) {
         const data = await response.json();
 
         if (!cancelled) {
-          setPlaces(data);
+          setPlaces(data.slice(0, 1));
         }
       } catch (err) {
         if (!cancelled) {
@@ -108,8 +108,6 @@ export default function KakaoMap({ location }) {
           level: 4,
         });
 
-        const bounds = new kakao.maps.LatLngBounds();
-
         places.forEach((place) => {
           const position = new kakao.maps.LatLng(place.y, place.x);
 
@@ -119,18 +117,19 @@ export default function KakaoMap({ location }) {
             title: place.name,
           });
 
+          const infoContent = document.createElement("div");
+          infoContent.style.padding = "8px";
+          infoContent.style.fontSize = "13px";
+          infoContent.textContent = place.name;
+
           const infoWindow = new kakao.maps.InfoWindow({
-            content: `<div style="padding:8px;font-size:13px;">${place.name}</div>`,
+            content: infoContent,
           });
 
           kakao.maps.event.addListener(marker, "click", () => {
             infoWindow.open(map, marker);
           });
-
-          bounds.extend(position);
         });
-
-        map.setBounds(bounds);
       } catch (err) {
         if (!cancelled) {
           setError(err.message);
@@ -154,7 +153,7 @@ export default function KakaoMap({ location }) {
   }
 
   if (places.length === 0) {
-    return <p className="kakao-map-message">검색된 장소가 없어요.</p>;
+    return <p className="kakao-map-message">위치를 찾지 못했어요.</p>;
   }
 
   return (
