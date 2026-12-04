@@ -1,84 +1,172 @@
-.found-detail-page {
-  background: #F6F4EB;
-  min-height: 100vh;
-  padding: 40px 20px;
+.detail-back {
+  display: inline-block;
+  margin-bottom: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--bilio-muted);
+}
+
+.detail-back:hover {
+  color: var(--bilio-main);
+}
+
+.detail-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  margin: 12px 0 14px;
+}
+
+.detail-desc {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  white-space: pre-line;
+  margin-bottom: 24px;
+}
+
+.detail-image {
+  display: block;
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+/* 장소·날짜·작성자·연락처: 왼쪽 이름, 오른쪽 값 */
+.detail-info {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  row-gap: 10px;
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--bilio-line);
+}
+
+.detail-info dt {
+  color: var(--bilio-muted);
+  font-weight: 500;
+}
+
+.detail-info dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.detail-info a {
+  text-decoration: none;
+}
+
+/* 오른쪽 상자 */
+.detail-side-label {
+  color: var(--bilio-muted);
+  font-size: 0.88rem;
+  margin-bottom: 4px;
+}
+
+/* 대여 상태 단계: 동그라미 세 개를 선으로 이음 */
+.status-steps {
   display: flex;
-  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 20px;
 }
 
-/* Card style same as Lost Details */
-.found-detail-card {
-  background: white;
-  width: 90%;
-  max-width: 600px;
-  padding: 25px;
-  border-radius: 14px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
-}
-
-/* Heading style same */
-.found-detail-card h2 {
-  color: #749BC2;
-  margin-bottom: 15px;
-}
-
-/* Text style */
-.found-detail-card p {
-  margin: 8px 0;
-  color: #2c3e50;
-  line-height: 1.4;
-}
-
-/* Image match lost details */
-.found-detail-image {
-  width: 100%;
-  margin: 15px 0;
-  border-radius: 10px;
-}
-
-/* Back button same as lost details */
-.back-btn {
-  display: inline-block;
-  margin-top: 15px;
-  padding: 10px 18px;
-  background-color: #749BC2;
-  color: white;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.back-btn:hover {
-  background-color: #5e8cb0;
-}
-
-/* Loading / error same style */
-.loading, .error {
+.status-steps li {
+  position: relative;
+  flex: 1;
+  padding-top: 24px;
   text-align: center;
-  margin-top: 40px;
-  font-size: 1.2rem;
+  font-size: 0.85rem;
+  color: var(--bilio-muted);
 }
 
-/* Remove underline from card links */
-.found-card-link {
-  text-decoration: none;
-  color: inherit;
+/* 동그라미 */
+.status-steps li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--bilio-line);
+  background-color: #ffffff;
+  z-index: 1;
 }
 
+/* 앞 단계와 잇는 선 */
+.status-steps li + li::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background-color: var(--bilio-line);
+}
 
-.claim-btn {
-  display: inline-block;
-  margin-top: 15px;
-  margin-right: 10px;
-  padding: 10px 18px;
-  background-color: #e67373;
+.status-steps li.done::before {
+  background-color: var(--bilio-main);
+  border-color: var(--bilio-main);
+}
+
+.status-steps li.current {
+  color: var(--bilio-text);
+  font-weight: 700;
+}
+
+.status-steps li.current::before {
+  border-color: var(--bilio-main);
+  box-shadow: inset 0 0 0 3px #ffffff;
+  background-color: var(--bilio-main);
+}
+
+.status-steps li.done + li::after {
+  background-color: var(--bilio-main);
+}
+
+.detail-side-done {
+  background-color: var(--bilio-bg);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  margin-bottom: 0;
+}
+
+.detail-side-help {
+  color: var(--bilio-muted);
+  font-size: 0.83rem;
+  margin: 12px 0 0;
+}
+
+.detail-side hr {
+  border-color: var(--bilio-line);
+  opacity: 1;
+  margin: 18px 0 12px;
+}
+
+/* 글 내리기는 실수로 누르지 않게 글자 버튼으로 작게 */
+.btn-hide {
   border: none;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  border-radius: 10px;
+  background: none;
+  padding: 0;
+  color: var(--bilio-red);
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
-.claim-btn:hover {
-  background-color: #cc5c5c;
+.btn-hide:hover {
+  text-decoration: underline;
+}
+
+.btn-hide:disabled {
+  opacity: 0.6;
+}
+
+@media (min-width: 992px) {
+  .detail-side {
+    position: sticky;
+    top: 20px;
+  }
 }

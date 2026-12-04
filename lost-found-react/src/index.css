@@ -1,66 +1,233 @@
-/* Reset */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* =========================================
+   BILIO 공통 스타일
+   - Bootstrap 위에 BILIO 색과 글꼴만 덮어씀
+   - 아이보리 바탕, 흰 상자, 세이지 그린(버튼), 차분한 브라운(로고)
+   ========================================= */
+
+:root {
+  /* 세이지 그린: 누를 수 있는 것(버튼, 링크, 선택됨) */
+  --bilio-main: #4f6b4c;
+  --bilio-main-dark: #3f583d;
+  --bilio-main-soft: #e3ebdd;
+  /* 차분한 브라운: 로고와 "빌려주세요" 글 */
+  --bilio-brown: #6b4f3a;
+  --bilio-brown-soft: #f1e6da;
+  /* 아이보리 바탕 + 흰 상자 */
+  --bilio-bg: #faf7f0;
+  --bilio-text: #3a332c;
+  --bilio-muted: #6f655b;
+  --bilio-line: #e6dfd3;
+  --bilio-red: #b23a35;
+
+  /* Bootstrap 기본값을 BILIO 값으로 */
+  --bs-body-font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --bs-body-color: var(--bilio-text);
+  --bs-primary-rgb: 79, 107, 76;
+  --bs-link-color-rgb: 79, 107, 76;
+  --bs-link-hover-color-rgb: 63, 88, 61;
+  --bs-border-color: var(--bilio-line);
 }
 
-/* Global body */
 body {
-  width: 100%;
   min-height: 100vh;
-  background-color: #F6F4EB;
-  font-family: "Segoe UI", Arial, sans-serif;
-  color: #333;
+  /* 입력칸 배경은 Bootstrap 기본(흰색) 그대로 두고, 페이지 바탕만 연한 회색 */
+  background-color: var(--bilio-bg);
+  font-size: 15px;
+  line-height: 1.6;
+  /* 한국어가 단어 중간에서 줄바꿈되지 않도록 */
+  word-break: keep-all;
 }
 
-/* Root container */
 #root {
-  width: 100%;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
 
+/* 푸터를 항상 화면 아래쪽에 두기 위해 본문이 남는 공간을 채움 */
+.page {
+  flex: 1;
+  padding-top: 36px;
+  padding-bottom: 64px;
+}
 
-/* F3 대여 상태 표시 */
-.status-badge {
-  display: inline-block;
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 13px;
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.page-desc {
+  color: var(--bilio-muted);
+  margin-bottom: 0;
+}
+
+/* ---------- 버튼 (Bootstrap btn-primary 색만 바꿈) ---------- */
+.btn {
   font-weight: 600;
-  margin: 4px 0 8px;
+  border-radius: 8px;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--bilio-main);
+  --bs-btn-border-color: var(--bilio-main);
+  --bs-btn-hover-bg: var(--bilio-main-dark);
+  --bs-btn-hover-border-color: var(--bilio-main-dark);
+  --bs-btn-active-bg: var(--bilio-main-dark);
+  --bs-btn-active-border-color: var(--bilio-main-dark);
+  --bs-btn-disabled-bg: #a5b59f;
+  --bs-btn-disabled-border-color: #a5b59f;
+  --bs-btn-focus-shadow-rgb: 79, 107, 76;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--bilio-main);
+  --bs-btn-border-color: var(--bilio-main);
+  --bs-btn-hover-bg: var(--bilio-main);
+  --bs-btn-hover-border-color: var(--bilio-main);
+  --bs-btn-active-bg: var(--bilio-main-dark);
+  --bs-btn-active-border-color: var(--bilio-main-dark);
+  --bs-btn-focus-shadow-rgb: 79, 107, 76;
+}
+
+/* ---------- 입력칸 ---------- */
+.form-label {
+  font-weight: 600;
+  font-size: 0.93rem;
+  margin-bottom: 6px;
+}
+
+.form-control,
+.form-select {
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--bilio-main);
+  box-shadow: 0 0 0 3px rgba(79, 107, 76, 0.2);
+}
+
+.form-check-input:checked {
+  background-color: var(--bilio-main);
+  border-color: var(--bilio-main);
+}
+
+.form-error {
+  color: var(--bilio-red);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin: 12px 0 0;
+}
+
+/* 비밀번호 보기 버튼이 있는 입력칸 */
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper .form-control {
+  padding-right: 64px;
+}
+
+.toggle-pass {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  color: var(--bilio-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 6px;
+}
+
+.toggle-pass:hover {
+  color: var(--bilio-main);
+}
+
+/* ---------- 흰 상자 (글쓰기, 상세, 로그인 등) ---------- */
+.box {
+  background-color: #ffffff;
+  border: 1px solid var(--bilio-line);
+  border-radius: 12px;
+  padding: 28px;
+}
+
+@media (max-width: 575px) {
+  .box {
+    padding: 20px;
+  }
+}
+
+/* ---------- 완료 안내창 ---------- */
+.popup {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(58, 51, 44, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.popup-box {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 28px 24px 20px;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}
+
+.popup-box p {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+/* ---------- F3 대여 상태 (색 점 + 글자) ---------- */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
 }
 
 .status-available {
-  background: #e3f2e1;
-  color: #2e7d32;
+  color: #3f6b3f;
 }
 
 .status-renting {
-  background: #fff3cd;
-  color: #8a6d00;
+  color: #8a5a1e;
 }
 
 .status-returned {
-  background: #e0e0e0;
-  color: #555555;
+  color: var(--bilio-muted);
 }
 
-.status-btn {
-  display: block;
-  width: 100%;
-  margin: 12px 0 8px;
-  padding: 10px;
-  border: none;
-  border-radius: 8px;
-  background: #2e7d32;
-  color: #ffffff;
-  font-weight: 600;
-  cursor: pointer;
+/* 불러오는 중 / 오류 / 비어 있음 안내 */
+.notice {
+  text-align: center;
+  color: var(--bilio-muted);
+  padding: 56px 16px;
 }
 
-.status-btn:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
+.notice-error {
+  color: var(--bilio-red);
 }

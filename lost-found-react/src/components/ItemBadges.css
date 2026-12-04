@@ -1,0 +1,42 @@
+/* 글 유형 색: 빌려주세요(브라운) / 빌려줄게요(세이지) / 나눔(꿀색) */
+.item-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.type-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.type-borrow {
+  background-color: var(--bilio-brown-soft);
+  color: #7a4e2d;
+}
+
+.type-lend {
+  background-color: var(--bilio-main-soft);
+  color: #3f5e3c;
+}
+
+.type-share {
+  background-color: #f6edd3;
+  color: #7a5f12;
+}
+
+.urgent-tag {
+  background-color: var(--bilio-red);
+  color: #ffffff;
+}
+
+.category-text {
+  font-size: 0.83rem;
+  color: var(--bilio-muted);
+  margin-left: 2px;
+}

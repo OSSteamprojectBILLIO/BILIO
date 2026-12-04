@@ -25,11 +25,12 @@
 - 라이선스: MIT License (원본 [LICENSE](./LICENSE) 파일 유지)
 - 이 저장소는 원본을 Fork해서 수정하고 있습니다.
 
-| 원본 기능 | BILIO에서 바꿀 방향 |
+| 원본 기능 | BILIO에서 바뀐 내용 |
 |---|---|
-| Report Lost (분실물 등록) | 빌려주세요 글 |
-| Report Found (습득물 등록) | 빌려줄게요 / 나눔 글 |
-| Mark as Claimed (찾음 처리) | 대여 상태 관리 (모집 중 → 대여 중 → 반납 완료) |
+| Report Lost (분실물 등록) / Report Found (습득물 등록) | **글쓰기 하나**로 통합: 빌려주세요 / 빌려줄게요 / 나눔 중 선택 |
+| Lost Items / Found Items 목록 두 개 | **물건 목록 하나** (예전 분실물 주소는 새 화면으로 이동) |
+| Mark as Claimed (찾음 처리) | 대여 상태 관리 (모집 중 → 대여 중 → 반납 완료), Claim은 **글 내리기**로 |
+| 영어 화면, 고정 폭 레이아웃 | 전체 한국어, Bootstrap 반응형 (휴대폰 · 태블릿 · PC) |
 
 ---
 
@@ -37,21 +38,30 @@
 
 | 구분 | 사용 기술 |
 |---|---|
-| 프론트엔드 | React 19, Vite 7, React Router |
+| 프론트엔드 | React 19, Vite 7, React Router, Bootstrap 5, Pretendard 글꼴 |
 | 백엔드 | Node.js, Express 5, mysql2, JWT, bcryptjs |
 | DB | MySQL (Railway) |
 | 배포 | Vercel (프론트), Railway (서버 + DB) |
+| Open API | 카카오 로컬 API (키워드로 장소 검색) |
 
 ---
 
 ## 현재 기능
 
-- 물건 글 등록 · 목록 · 상세 보기
-- 키워드 검색, 회원가입 · 로그인 (JWT)
-- **대여 상태 표시와 변경 (F3, 새로 추가)**
-  - 목록 카드와 상세 화면에 상태 배지 표시
-  - 상세 화면 버튼: `대여 시작` → `반납 완료 처리`
-  - 반납 완료가 되면 버튼이 사라짐
+- **글쓰기**: 글 유형(빌려주세요 / 빌려줄게요 / 나눔), 종류(충전기·전자기기 / 상비약 / 체육용품 / 문구·학습 / 기타), 급해요 표시
+  - 홈의 [빌려주세요] 버튼으로 들어오면 유형이 미리 선택됨, 로그인한 사람 이름이 미리 채워짐
+  - 필수값 · 연락처 검사 (화면과 서버 모두)
+- **물건 목록 · 검색 · 상세**: 같은 카드 모양으로 유형 · 종류 · 급해요 · 대여 상태 표시, 급해요 글은 왼쪽 빨간 줄
+- **홈**: 서비스 소개와 방금 올라온 글 4개
+- **대여 상태 변경 (F3)**: 상세 화면에서 단계(모집 중 → 대여 중 → 반납 완료)를 보여주고 버튼으로 다음 단계로 변경
+- **장소 검색 API (F2)**: 서버가 카카오 로컬 API를 대신 호출 (키는 서버 환경변수에만 저장)
+- 회원가입 · 로그인 (JWT), 글 내리기
+
+| DB 값 (`type`) | 화면 표시 |
+|---|---|
+| `borrow` | 빌려주세요 |
+| `lend` | 빌려줄게요 |
+| `share` | 나눔 |
 
 | DB 값 (`status`) | 화면 표시 |
 |---|---|
@@ -83,17 +93,18 @@ npm install
 npm start
 ```
 
-- 환경변수: `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET` (`PORT`는 없으면 5000)
+- 환경변수: `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET`, `KAKAO_REST_KEY` (`PORT`는 없으면 5000)
 - `Backend/.env`는 원본 저장소에 들어 있던 로컬 예시 값입니다. 본인 MySQL 정보로 바꿔서 사용하세요.
 - 실제 배포 서버의 값은 Railway Variables에만 저장하고 GitHub에는 올리지 않습니다.
 
 ### 3. DB 테이블 만들기
 
 MySQL에서 [`Backend/schema.sql`](./Backend/schema.sql)을 실행하면 `users`, `lost_items`, `found_items` 테이블이 만들어집니다.
-이미 테이블이 있으면 아래 명령으로 대여 상태 칸만 추가합니다.
+이미 테이블이 있으면 아래 명령으로 새로 생긴 칸만 추가합니다.
 
 ```sql
 ALTER TABLE found_items ADD COLUMN status VARCHAR(20) NOT NULL DEFAULT 'available';
+ALTER TABLE found_items ADD COLUMN name VARCHAR(100), ADD COLUMN type VARCHAR(20) NOT NULL DEFAULT 'lend', ADD COLUMN category VARCHAR(20) NOT NULL DEFAULT 'etc', ADD COLUMN urgent BOOLEAN NOT NULL DEFAULT FALSE;
 ```
 
 ---
@@ -103,13 +114,15 @@ ALTER TABLE found_items ADD COLUMN status VARCHAR(20) NOT NULL DEFAULT 'availabl
 | Method | 주소 | 설명 |
 |---|---|---|
 | GET | `/api/found-items` | 글 목록 |
-| POST | `/api/found-items` | 글 등록 |
+| POST | `/api/found-items` | 글 등록 (유형 · 종류 · 급해요 포함, 입력값 검사) |
 | GET | `/api/found-items/:id` | 글 상세 |
-| PATCH | `/api/found-items/:id/claim` | Claim 처리 (원본 기능) |
-| **PATCH** | **`/api/found-items/:id/status`** | **대여 상태 변경 (새로 추가)** |
-| GET / POST | `/api/lost-items` | 분실물 목록 / 등록 (등록은 로그인 필요) |
+| PATCH | `/api/found-items/:id/claim` | 글 내리기 (원본 Claim 기능) |
+| **PATCH** | **`/api/found-items/:id/status`** | **대여 상태 변경** |
+| **GET** | **`/api/places?query=학생회관`** | **장소 검색 (카카오 로컬 API, 한동대 주변 20km)** |
+| GET | `/api/search?q=충전기`, `/api/search/recent` | 키워드 검색, 최근 글 6개 |
 | POST | `/api/auth/signup`, `/api/auth/login` | 회원가입, 로그인 |
-| GET | `/api/search` | 키워드 검색 |
+
+원본의 분실물 API(`/api/lost-items`)와 `lost_items` 테이블은 기존 데이터 보존을 위해 서버에 남아 있지만 화면에서는 쓰지 않습니다.
 
 대여 상태 변경 예시:
 
@@ -121,6 +134,7 @@ curl -X PATCH https://bilio-production.up.railway.app/api/found-items/1/status \
 
 - `available` / `renting` / `returned` 외의 값 → `400 Invalid status`
 - 없는 글 번호 → `404 Item not found`
+- 순서를 건너뛰는 변경 (예: 모집 중 → 반납 완료) → `400 Invalid status change`
 
 ---
 
@@ -132,14 +146,19 @@ curl -X PATCH https://bilio-production.up.railway.app/api/found-items/1/status \
 | #2 | 방서희 | `http://localhost:5000` 주소 제거, Vite proxy, `vercel.json` 추가 | 원본 주소가 9개 파일 14곳에 고정돼 있어 배포하면 서버에 연결되지 않았음 |
 | #3 | 방하영 | 대여 상태 변경 API, `status` 컬럼 | 원본 Claim은 0/1 두 상태뿐이라 대여 → 반납 흐름을 표현할 수 없었음 |
 | #4 | 방서희 | 상태 배지, 상태 변경 버튼, `constants/status.js` | 사용자가 화면에서 대여 상태를 보고 바꿀 수 있도록 |
+| #5 | 방하영 | 이름 저장, 유형 · 종류 · 급해요 칸, 입력값 · 상태 순서 검사 | 이름이 저장되지 않던 문제와 10자리 전화번호 검사 수정, 빌리기 서비스에 필요한 정보 추가 |
+| #6 | 방하영 | 카카오 장소 검색 API (`/api/places`) | Open API 활용, 키를 화면 코드에 넣지 않으려고 서버에서 호출 |
+| #7 | 방하영 | BILIO 글쓰기 폼 | 유형 · 종류 · 급해요를 화면에서 입력하도록 |
+| #8 | 방서희 | Bootstrap 반응형 UI (메뉴, 홈, 목록 카드) | 휴대폰 · 태블릿 · PC 모두에서 보기 좋게 |
+| #9 | 방하영 | 화면 전체 한국어 통일, 글쓰기 · 목록 하나로 정리, 공통 카드 · 배지 컴포넌트, 검색을 BILIO 글만으로, 전체 디자인 정리 (색 · 글꼴 · 화면 배치) | 영어 · 한국어가 섞이고 분실물 화면이 남아 있어 서비스가 하나로 보이지 않았음, 화면마다 모양이 제각각이었음 |
 
 ---
 
-## 알려진 한계 (원본 코드에서 확인)
+## 알려진 한계
 
-- 등록할 때 이름을 입력해도 저장되지 않아 상세 화면에 `Not provided`로 표시됨
-- 날짜가 `2026-11-29T00:00:00.000Z` 형식 그대로 표시됨
-- 전화번호를 10자리로 검사함 (한국 휴대폰 번호는 11자리)
+- 대여 상태 변경과 글 내리기는 로그인이나 작성자 확인 없이 누구나 할 수 있음
+- 상세 화면에 연락처가 그대로 보임
+- 장소 검색 API는 만들었지만 아직 글쓰기 · 상세 화면(지도)에 연결하지 않음
 
 ---
 
@@ -147,10 +166,10 @@ curl -X PATCH https://bilio-production.up.railway.app/api/found-items/1/status \
 
 | 주차 | 목표 |
 |---|---|
-| 14주차 | 카카오맵 장소 검색 API로 위치 표시 (F2), 급해요 표시 · 종류/위치 필터 (F3 확장), 빌리기 서비스에 맞게 글쓰기 화면 개선 |
+| 14주차 | 글쓰기 장소 검색 · 지도 표시 (F2 화면), 유형 · 급해요 · 상태 필터 (F3-2), 멘토링 피드백 반영 |
 | 15주차 | 통합 테스트, 오류 수정, 최종 배포 |
 
-카카오 REST API 키는 화면 코드에 넣지 않고 서버 환경변수로만 관리할 예정입니다.
+카카오 REST API 키는 화면 코드에 넣지 않고 서버 환경변수(`KAKAO_REST_KEY`)로만 관리합니다.
 
 ---
 

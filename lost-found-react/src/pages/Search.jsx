@@ -1,21 +1,21 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Search.css";
+import ItemCard from "../components/ItemCard";
 
 export default function Search() {
   const [searchText, setSearchText] = useState("");
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [items, setItems] = useState([]);       // search results
-  const [recent, setRecent] = useState([]);     // recent 4 queries
+  const [items, setItems] = useState([]); // 검색 결과
+  const [recent, setRecent] = useState([]); // 최근 올라온 글
   const [loading, setLoading] = useState(false);
 
-  // 1️⃣ Load recent items on page load
+  // 처음 들어오면 최근 글 불러오기
   useEffect(() => {
     async function loadRecent() {
       try {
         const res = await fetch("/api/search/recent");
         const data = await res.json();
-        setRecent(data);
+        setRecent(Array.isArray(data) ? data : []);
       } catch (err) {
         console.error("Failed to load recent items");
       }
@@ -23,7 +23,7 @@ export default function Search() {
     loadRecent();
   }, []);
 
-  // 2️⃣ Handle search input
+  // 입력할 때마다 검색 (한글·특수문자도 주소에 안전하게 넣음)
   const handleSearch = async (text) => {
     setSearchText(text);
 
@@ -33,105 +33,58 @@ export default function Search() {
     }
 
     setLoading(true);
-
     try {
-      const res = await fetch(
-        `/api/search?q=${text}`
-      );
+      const res = await fetch(`/api/search?q=${encodeURIComponent(text.trim())}`);
       const data = await res.json();
-      setItems(data);
+      setItems(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Search failed");
     }
-
     setLoading(false);
   };
 
+  const list = searchText === "" ? recent : items;
+
   return (
-    <div className="search-page">
-      
-      <h2 className="search-title">Search Lost & Found Items</h2>
+    <main className="page">
+      <div className="container">
+        <h1 className="page-title">검색</h1>
+        <p className="page-desc mb-4">물건 이름, 설명, 장소로 찾을 수 있어요.</p>
 
-      {/* Search Bar */}
-      <input
-        type="text"
-        className="search-bar"
-        placeholder="Search items..."
-        value={searchText}
-        onChange={(e) => handleSearch(e.target.value)}
-      />
-
-      {/* Loading */}
-      {loading && <p style={{ textAlign: "center" }}>Searching...</p>}
-
-      {/* 3️⃣ Show results when searchText is NOT empty */}
-      {searchText !== "" && (
-        <div className="item-list">
-          {items.length === 0 && !loading && (
-            <p style={{ textAlign: "center" }}>No results found.</p>
-          )}
-
-          {items.map((item) => (
-            <Link
-              key={`${item.type}-${item.id}`}
-              to={
-                item.type === "lost"
-                  ? `/lost/${item.id}`
-                  : `/found/${item.id}`
-              }
-              className="item-card-link"
-            >
-              <div className="item-card">
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </div>
-            </Link>
-          ))}
+        <div className="search-box">
+          <input
+            type="search"
+            className="form-control"
+            placeholder="예: 충전기, 우산, 학생회관"
+            value={searchText}
+            onChange={(e) => handleSearch(e.target.value)}
+            aria-label="검색어"
+          />
         </div>
-      )}
 
-      {/* 4️⃣ Show RECENT when searchText is empty */}
-      {searchText === "" && (
-        <>
-          <h3 className="recent-title">Recent Queries</h3>
+        <h2 className="search-result-title">
+          {searchText === "" ? "최근 올라온 글" : `'${searchText}' 검색 결과 ${items.length}개`}
+        </h2>
 
-          <div className="item-list">
-            {recent.map((item) => (
-              <Link
-                key={`${item.type}-${item.id}`}
-                to={
-                  item.type === "lost"
-                    ? `/lost/${item.id}`
-                    : `/found/${item.id}`
-                }
-                className="item-card-link"
-              >
-                <div className="item-card">
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </>
-      )}
+        {loading && <p className="notice">찾는 중...</p>}
 
-      {/* Dropdown Menu */}
-      <div className="dropdown">
-        <button 
-          className="dropbtn" 
-          onClick={() => setDropdownOpen(!dropdownOpen)}
-        >
-          New Query ▼
-        </button>
-
-        {dropdownOpen && (
-          <div className="dropdown-content">
-            <Link to="/report-lost">Report Lost Item</Link>
-            <Link to="/report-found">Report Found Item</Link>
+        {loading === false && searchText !== "" && items.length === 0 && (
+          <div className="notice">
+            <p className="mb-3">찾는 물건이 아직 없어요. 직접 부탁하는 글을 올려 보세요.</p>
+            <Link className="btn btn-outline-primary" to="/report-found?type=borrow">
+              빌려주세요 글쓰기
+            </Link>
           </div>
         )}
+
+        <div className="row g-3">
+          {list.map((item) => (
+            <div className="col-12 col-md-6 col-lg-4" key={item.id}>
+              <ItemCard item={item} />
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

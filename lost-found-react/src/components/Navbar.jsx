@@ -25,15 +25,19 @@ export default function Navbar() {
     setIsOpen(false);
   };
 
-  const isActive = (path) =>
-    location.pathname === path ? "active" : "";
+  // 지금 보고 있는 메뉴 표시 (글 상세 /found/3 에서는 "물건 목록"이 표시됨)
+  const isActive = (path, prefix) =>
+    location.pathname === path || (prefix && location.pathname.startsWith(prefix))
+      ? "active"
+      : "";
 
   return (
-    <header className="bilio-navbar-wrapper">
+    <header>
       <nav className="navbar navbar-expand-md bilio-navbar">
         <div className="container">
           <Link className="navbar-brand bilio-logo" to="/" onClick={closeMenu}>
-            BILIO
+            <strong>BILIO</strong>
+            <span>한동대 물건 빌리기</span>
           </Link>
 
           <button
@@ -60,7 +64,17 @@ export default function Navbar() {
                   className={`nav-link ${isActive("/")}`}
                   onClick={closeMenu}
                 >
-                  Home
+                  홈
+                </Link>
+              </li>
+
+              <li className="nav-item">
+                <Link
+                  to="/found-items"
+                  className={`nav-link ${isActive("/found-items", "/found/")}`}
+                  onClick={closeMenu}
+                >
+                  물건 목록
                 </Link>
               </li>
 
@@ -70,44 +84,29 @@ export default function Navbar() {
                   className={`nav-link ${isActive("/search")}`}
                   onClick={closeMenu}
                 >
-                  Search
+                  검색
                 </Link>
               </li>
 
               <li className="nav-item">
                 <Link
-                  to="/lost-items"
-                  className={`nav-link ${isActive("/lost-items")}`}
+                  to="/report-found"
+                  className="btn btn-primary bilio-write-btn"
                   onClick={closeMenu}
                 >
-                  Lost Item
-                </Link>
-              </li>
-
-              <li className="nav-item">
-                <Link
-                  to="/found-items"
-                  className={`nav-link ${isActive("/found-items")}`}
-                  onClick={closeMenu}
-                >
-                  Found Item
+                  글쓰기
                 </Link>
               </li>
 
               {token ? (
                 <>
                   <li className="nav-item">
-                    <span className="nav-link bilio-username">
-                      👤 {username}
-                    </span>
+                    <span className="bilio-user">{username}님</span>
                   </li>
 
                   <li className="nav-item">
-                    <button
-                      className="btn bilio-logout-btn"
-                      onClick={handleLogout}
-                    >
-                      Logout
+                    <button className="bilio-logout-btn" onClick={handleLogout}>
+                      로그아웃
                     </button>
                   </li>
                 </>
@@ -118,7 +117,7 @@ export default function Navbar() {
                     className={`nav-link ${isActive("/login")}`}
                     onClick={closeMenu}
                   >
-                    Login
+                    로그인
                   </Link>
                 </li>
               )}

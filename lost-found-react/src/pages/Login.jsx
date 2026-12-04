@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import "./Login.css";
+import { Link, useNavigate } from "react-router-dom";
+import "./Auth.css";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -16,7 +16,7 @@ export default function Login() {
     setError("");
 
     if (!email || !password) {
-      setError("All fields are required.");
+      setError("이메일과 비밀번호를 모두 입력해 주세요.");
       return;
     }
 
@@ -30,7 +30,12 @@ export default function Login() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.message || "Invalid email or password.");
+        // 400: 이메일·비밀번호가 틀림, 그 외: 서버 문제
+        setError(
+          response.status === 400
+            ? "이메일 또는 비밀번호가 맞지 않아요."
+            : "로그인하지 못했어요. 잠시 후 다시 시도해 주세요."
+        );
         return;
       }
 
@@ -49,7 +54,7 @@ export default function Login() {
       setSuccess(true);
 
     } catch (err) {
-      setError("Something went wrong. Try again.");
+      setError("문제가 생겼어요. 잠시 후 다시 시도해 주세요.");
     }
   };
 
@@ -59,58 +64,77 @@ export default function Login() {
   };
 
   return (
-    <div className="login-page">
+    <main className="page auth">
+      <div className="auth-inner">
+        <h1 className="page-title">로그인</h1>
+        <p className="page-desc mb-4">글을 올리려면 로그인이 필요해요.</p>
 
-      <h2 className="login-title">Login</h2>
+        <form className="box" onSubmit={handleSubmit} noValidate>
+          <div className="mb-3">
+            <label htmlFor="email" className="form-label">
+              이메일
+            </label>
+            <input
+              id="email"
+              type="email"
+              className="form-control"
+              placeholder="가입한 이메일"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
+            />
+          </div>
 
-      <form className="login-form" onSubmit={handleSubmit}>
+          <div>
+            <label htmlFor="password" className="form-label">
+              비밀번호
+            </label>
+            <div className="password-wrapper">
+              <input
+                id="password"
+                type={showPass ? "text" : "password"}
+                className="form-control"
+                placeholder="비밀번호"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+              />
+              <button
+                type="button"
+                className="toggle-pass"
+                onClick={() => setShowPass(!showPass)}
+              >
+                {showPass ? "숨기기" : "보기"}
+              </button>
+            </div>
+          </div>
 
-        <label>Email / Username:</label>
-        <input
-          type="text"
-          placeholder="Enter your email or name"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
 
-        <label>Password:</label>
-        <div className="password-wrapper">
-          <input
-            type={showPass ? "text" : "password"}
-            placeholder="Enter password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
+          <button className="btn btn-primary btn-lg w-100 mt-4" type="submit">
+            로그인
+          </button>
+        </form>
 
-          <span
-            className="toggle-pass"
-            onClick={() => setShowPass(!showPass)}
-          >
-            {showPass ? "🙈" : "👁️"}
-          </span>
-        </div>
-
-        {error && <p className="error-text">{error}</p>}
-
-        <button className="btn login-btn" type="submit">
-          Login
-        </button>
-
-        <p className="switch-link">
-          Don’t have an account? <a href="/signup">Sign Up</a>
+        <p className="auth-switch">
+          아직 계정이 없나요? <Link to="/signup">회원가입</Link>
         </p>
-      </form>
+      </div>
 
       {success && (
         <div className="popup">
           <div className="popup-box">
-            <p>Login Successful ✔</p>
-            <button className="close-btn" onClick={handlePopupClose}>
-              OK
+            <p>로그인했어요</p>
+            <button className="btn btn-primary w-100" onClick={handlePopupClose}>
+              확인
             </button>
           </div>
         </div>
       )}
-    </div>
+    </main>
   );
 }
