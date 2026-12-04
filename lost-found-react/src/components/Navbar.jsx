@@ -32,11 +32,12 @@ export default function Navbar() {
       : "";
 
   return (
-    <header className="bilio-navbar-wrapper">
+    <header>
       <nav className="navbar navbar-expand-md bilio-navbar">
         <div className="container">
           <Link className="navbar-brand bilio-logo" to="/" onClick={closeMenu}>
-            BILIO
+            <strong>BILIO</strong>
+            <span>한동대 물건 빌리기</span>
           </Link>
 
           <button
@@ -90,7 +91,7 @@ export default function Navbar() {
               <li className="nav-item">
                 <Link
                   to="/report-found"
-                  className={`nav-link ${isActive("/report-found")}`}
+                  className="btn btn-primary bilio-write-btn"
                   onClick={closeMenu}
                 >
                   글쓰기
@@ -100,16 +101,11 @@ export default function Navbar() {
               {token ? (
                 <>
                   <li className="nav-item">
-                    <span className="nav-link bilio-username">
-                      👤 {username}
-                    </span>
+                    <span className="bilio-user">{username}님</span>
                   </li>
 
                   <li className="nav-item">
-                    <button
-                      className="btn bilio-logout-btn"
-                      onClick={handleLogout}
-                    >
+                    <button className="bilio-logout-btn" onClick={handleLogout}>
                       로그아웃
                     </button>
                   </li>

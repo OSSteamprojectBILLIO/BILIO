@@ -13,3 +13,19 @@ export const CATEGORY_LABEL = {
   study: "문구·학습",
   etc: "기타",
 };
+
+// 종류 앞에 붙는 그림 (목록에서 종류를 빨리 알아볼 수 있게)
+export const CATEGORY_ICON = {
+  charger: "🔌",
+  medicine: "💊",
+  sports: "⚽",
+  study: "✏️",
+  etc: "📦",
+};
+
+// 글쓰기 화면에서 유형을 고를 때 보여주는 설명
+export const TYPE_DESC = {
+  borrow: "필요한 물건을 잠깐 빌리고 싶어요",
+  lend: "가진 물건을 잠깐 빌려줄 수 있어요",
+  share: "안 쓰는 물건을 그냥 드려요",
+};

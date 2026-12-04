@@ -31,43 +31,50 @@ export default function FoundItems() {
   }, []);
 
   return (
-    <main className="found-page container py-5">
-      <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <h2 className="found-title fw-bold mb-0">물건 목록</h2>
-
-        <Link className="btn found-write-btn" to="/report-found">
-          글쓰기
-        </Link>
-      </div>
-
-      {loading && (
-        <div className="text-center py-5">
-          <div className="spinner-border text-primary" role="status">
-            <span className="visually-hidden">불러오는 중...</span>
+    <main className="page">
+      <div className="container">
+        <div className="list-head">
+          <div>
+            <h1 className="page-title">물건 목록</h1>
+            <p className="page-desc">
+              {loading ? "글을 불러오는 중이에요" : `지금 올라온 글 ${items.length}개`}
+            </p>
           </div>
-          <p className="text-muted mt-3">목록을 불러오는 중...</p>
-        </div>
-      )}
 
-      {loading === false && error && (
-        <div className="alert alert-danger text-center">{error}</div>
-      )}
-
-      {loading === false && error === "" && items.length === 0 && (
-        <div className="alert alert-light text-center py-5">
-          아직 등록된 글이 없어요. 첫 글을 써 보세요.
+          {/* PC에서는 위쪽 메뉴에 글쓰기 버튼이 있어서 휴대폰에서만 보여줌 */}
+          <Link className="btn btn-primary d-md-none" to="/report-found">
+            글쓰기
+          </Link>
         </div>
-      )}
 
-      {loading === false && error === "" && items.length > 0 && (
-        <div className="row g-4">
-          {items.map((item) => (
-            <div className="col-12 col-md-6 col-lg-4" key={item.id}>
-              <ItemCard item={item} />
-            </div>
-          ))}
-        </div>
-      )}
+        {loading && (
+          <div className="notice">
+            <div className="spinner-border spinner-border-sm text-primary me-2" role="status" />
+            불러오는 중...
+          </div>
+        )}
+
+        {loading === false && error && <p className="notice notice-error">{error}</p>}
+
+        {loading === false && error === "" && items.length === 0 && (
+          <div className="notice">
+            <p className="mb-3">아직 올라온 글이 없어요.</p>
+            <Link className="btn btn-outline-primary" to="/report-found">
+              첫 글 올리기
+            </Link>
+          </div>
+        )}
+
+        {loading === false && error === "" && items.length > 0 && (
+          <div className="row g-3">
+            {items.map((item) => (
+              <div className="col-12 col-md-6 col-lg-4" key={item.id}>
+                <ItemCard item={item} />
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
     </main>
   );
 }

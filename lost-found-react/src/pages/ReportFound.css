@@ -1,93 +1,133 @@
-.found-form-page {
-  width: 100%;
-  min-height: 100vh;
-  background-color: #F6F4EB;
-  padding: 40px 20px;
+/* 글쓰기 화면: 입력칸이 너무 길어지지 않게 가운데 좁은 폭 */
+.write {
+  max-width: 760px;
 }
 
-.form-title {
-  text-align: center;
-  color: #749BC2;
-  font-size: 2rem;
-  margin-bottom: 20px;
+.write fieldset {
+  border: none;
+  padding: 0;
 }
 
-.found-form {
-  background-color: #ffffff;
-  width: 90%;
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 25px;
-  border-radius: 14px;
-  box-shadow: 0px 3px 10px rgba(0,0,0,0.2);
+.optional {
+  color: var(--bilio-muted);
+  font-weight: 400;
 }
 
-.found-form label {
-  display: block;
-  font-weight: bold;
-  margin-top: 12px;
-  color: #2b4552;
+/* 글 유형 선택: 동그라미 대신 상자를 눌러서 고름 */
+.type-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
-.found-form input,
-.found-form textarea {
-  width: 100%;
-  padding: 10px;
-  margin-top: 5px;
-  border-radius: 8px;
-  border: 2px solid #a0c8e0;
+.type-option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 14px 12px;
+  border: 1.5px solid var(--bilio-line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.type-option:hover {
+  border-color: #c9bfae;
+}
+
+/* 실제 라디오 버튼은 숨기고 (키보드로는 그대로 고를 수 있음) */
+.type-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.type-option strong {
   font-size: 1rem;
 }
 
-.submit-btn {
-  display: block;
-  width: 100%;
-  background-color: #749BC2 !important;
-  color: #ffffff !important;
-  padding: 12px;
-  border: none !important;
-  border-radius: 10px;
-  font-size: 1.1rem;
-  font-weight: bold;
-  margin-top: 20px;
-  cursor: pointer;
-  opacity: 1 !important;
+.type-option span {
+  font-size: 0.83rem;
+  color: var(--bilio-muted);
+  line-height: 1.45;
 }
 
-.submit-btn:hover {
-  background-color: #5e8cb0 !important;
-  color: #ffffff !important;
+.type-option:focus-within {
+  outline: 3px solid rgba(79, 107, 76, 0.25);
+  outline-offset: 1px;
 }
 
+/* 고른 유형은 그 유형의 색으로 (목록 태그와 같은 색) */
+.type-option-borrow.selected {
+  border-color: #b08968;
+  background-color: var(--bilio-brown-soft);
+}
 
-.popup {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.3);
+.type-option-borrow.selected strong {
+  color: #7a4e2d;
+}
+
+.type-option-lend.selected {
+  border-color: var(--bilio-main);
+  background-color: var(--bilio-main-soft);
+}
+
+.type-option-lend.selected strong {
+  color: #3f5e3c;
+}
+
+.type-option-share.selected {
+  border-color: #c9a94a;
+  background-color: #f6edd3;
+}
+
+.type-option-share.selected strong {
+  color: #7a5f12;
+}
+
+/* 급해요 체크 */
+.urgent-row {
   display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.popup-box {
-  background: white;
-  padding: 25px 30px;
-  border-radius: 12px;
-  text-align: center;
-  color: #2b4552;
-  box-shadow: 0px 3px 10px rgba(0,0,0,0.2);
-}
-
-.close-btn {
-  background-color: #749BC2;
-  color: white;
-  padding: 8px 18px;
-  border: none;
-  margin-top: 12px;
-  border-radius: 8px;
-  font-weight: bold;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: #fbedea;
   cursor: pointer;
+}
+
+.urgent-row .form-check-input {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.urgent-row .form-check-input:checked {
+  background-color: var(--bilio-red);
+  border-color: var(--bilio-red);
+}
+
+.urgent-row span {
+  font-size: 0.9rem;
+  color: var(--bilio-muted);
+}
+
+.urgent-row strong {
+  color: var(--bilio-red);
+  margin-right: 8px;
+}
+
+.write-submit {
+  margin-top: 24px;
+  text-align: right;
+}
+
+@media (max-width: 575px) {
+  .type-options {
+    grid-template-columns: 1fr;
+  }
+
+  .write-submit .btn {
+    width: 100%;
+  }
 }

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "./Signup.css";
+import "./Auth.css";
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -89,80 +89,120 @@ export default function Signup() {
   };
 
   return (
-    <div className="signup-page">
+    <main className="page auth">
+      <div className="auth-inner">
+        <h1 className="page-title">회원가입</h1>
+        <p className="page-desc mb-4">이메일로 가입하고 바로 글을 올릴 수 있어요.</p>
 
-      <h2 className="signup-title">회원가입</h2>
+        <form className="box" onSubmit={handleSubmit} noValidate>
+          <div className="mb-3">
+            <label htmlFor="name" className="form-label">
+              이름
+            </label>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              className="form-control"
+              placeholder="이름 또는 닉네임"
+              value={formData.name}
+              onChange={handleChange}
+              autoComplete="name"
+            />
+          </div>
 
-      <form className="signup-form" onSubmit={handleSubmit}>
-        
-        <label>이름</label>
-        <input
-          type="text"
-          name="name"
-          value={formData.name}
-          placeholder="이름을 입력하세요"
-          onChange={handleChange}
-        />
+          <div className="mb-3">
+            <label htmlFor="email" className="form-label">
+              이메일
+            </label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              className="form-control"
+              placeholder="로그인할 때 쓸 이메일"
+              value={formData.email}
+              onChange={handleChange}
+              autoComplete="email"
+            />
+          </div>
 
-        <label>이메일</label>
-        <input
-          type="email"
-          name="email"
-          value={formData.email}
-          placeholder="로그인할 때 쓸 이메일"
-          onChange={handleChange}
-        />
+          <div className="mb-3">
+            <label htmlFor="password" className="form-label">
+              비밀번호
+            </label>
+            <div className="password-wrapper">
+              <input
+                id="password"
+                type={showPass ? "text" : "password"}
+                name="password"
+                className="form-control"
+                placeholder="6자 이상"
+                value={formData.password}
+                onChange={handleChange}
+                autoComplete="new-password"
+              />
+              <button
+                type="button"
+                className="toggle-pass"
+                onClick={() => setShowPass(!showPass)}
+              >
+                {showPass ? "숨기기" : "보기"}
+              </button>
+            </div>
+          </div>
 
-        <label>비밀번호</label>
-        <div className="password-wrapper">
-          <input
-            type={showPass ? "text" : "password"}
-            name="password"
-            value={formData.password}
-            placeholder="6자 이상"
-            onChange={handleChange}
-          />
-          <span className="toggle-pass" onClick={() => setShowPass(!showPass)}>
-            {showPass ? "🙈" : "👁️"}
-          </span>
-        </div>
+          <div>
+            <label htmlFor="confirmPass" className="form-label">
+              비밀번호 확인
+            </label>
+            <div className="password-wrapper">
+              <input
+                id="confirmPass"
+                type={showConfirm ? "text" : "password"}
+                name="confirmPass"
+                className="form-control"
+                placeholder="한 번 더 입력"
+                value={formData.confirmPass}
+                onChange={handleChange}
+                autoComplete="new-password"
+              />
+              <button
+                type="button"
+                className="toggle-pass"
+                onClick={() => setShowConfirm(!showConfirm)}
+              >
+                {showConfirm ? "숨기기" : "보기"}
+              </button>
+            </div>
+          </div>
 
-        <label>비밀번호 확인</label>
-        <div className="password-wrapper">
-          <input
-            type={showConfirm ? "text" : "password"}
-            name="confirmPass"
-            value={formData.confirmPass}
-            placeholder="한 번 더 입력"
-            onChange={handleChange}
-          />
-          <span className="toggle-pass" onClick={() => setShowConfirm(!showConfirm)}>
-            {showConfirm ? "🙈" : "👁️"}
-          </span>
-        </div>
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
 
-        {/* Error message */}
-        {error && <p className="error-text">{error}</p>}
+          <button type="submit" className="btn btn-primary btn-lg w-100 mt-4">
+            가입하기
+          </button>
+        </form>
 
-        <button type="submit" className="btn signup-btn">가입하기</button>
-
-        <p className="switch-link">
+        <p className="auth-switch">
           이미 계정이 있나요? <Link to="/login">로그인</Link>
         </p>
-      </form>
+      </div>
 
-      {/* Success Popup */}
       {success && (
         <div className="popup">
           <div className="popup-box">
-            <p>회원가입이 완료됐어요 ✔</p>
-            <button className="close-btn" onClick={handlePopupClose}>
-              확인
+            <p>가입이 끝났어요</p>
+            <button className="btn btn-primary w-100" onClick={handlePopupClose}>
+              로그인하러 가기
             </button>
           </div>
         </div>
       )}
-
-    </div>
+    </main>
   );
 }

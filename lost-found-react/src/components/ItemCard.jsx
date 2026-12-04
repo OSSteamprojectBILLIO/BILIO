@@ -2,38 +2,32 @@ import { Link } from "react-router-dom";
 import ItemBadges from "./ItemBadges";
 import { STATUS_LABEL } from "../constants/status";
 import { formatDate } from "../utils/format";
+import "./ItemCard.css";
 
 // 글 카드 하나 (물건 목록과 검색 결과에서 같이 사용)
 export default function ItemCard({ item }) {
-  const urgentClass = Boolean(item.urgent) ? "item-card-urgent" : "";
+  const status = STATUS_LABEL[item.status] ? item.status : "available";
+
+  // 급해요 글은 왼쪽 빨간 줄, 반납 완료된 글은 흐리게
+  const extraClass = [
+    Boolean(item.urgent) ? "is-urgent" : "",
+    status === "returned" ? "is-done" : "",
+  ].join(" ");
 
   return (
-    <Link to={`/found/${item.id}`} className="text-decoration-none text-reset">
-      <div className={`card h-100 shadow-sm text-start ${urgentClass}`}>
-        <div className="card-body">
-          <ItemBadges item={item} />
+    <Link to={`/found/${item.id}`} className={`item-card ${extraClass}`}>
+      <div className="item-card-top">
+        <ItemBadges item={item} />
+        <span className={`status status-${status}`}>{STATUS_LABEL[status]}</span>
+      </div>
 
-          <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
-            <h5 className="card-title fw-bold mb-0">{item.title}</h5>
-            <span className={`badge status-badge status-${item.status}`}>
-              {STATUS_LABEL[item.status] || "모집 중"}
-            </span>
-          </div>
+      <h3 className="item-card-title">{item.title}</h3>
 
-          <p className="card-text text-muted mb-3">{item.description}</p>
+      {item.description && <p className="item-card-desc">{item.description}</p>}
 
-          <div className="border-top pt-3 small">
-            <p className="mb-1">
-              <strong>장소</strong> {item.location}
-            </p>
-            <p className="mb-1">
-              <strong>작성자</strong> {item.name || "이름 없음"}
-            </p>
-            <p className="mb-0">
-              <strong>날짜</strong> {formatDate(item.date_found)}
-            </p>
-          </div>
-        </div>
+      <div className="item-card-bottom">
+        <span className="item-card-place">{item.location}</span>
+        <span>{formatDate(item.date_found, true)}</span>
       </div>
     </Link>
   );

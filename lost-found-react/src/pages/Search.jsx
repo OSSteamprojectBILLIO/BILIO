@@ -46,39 +46,44 @@ export default function Search() {
   const list = searchText === "" ? recent : items;
 
   return (
-    <main className="search-page container py-5">
-      <h2 className="search-title">검색</h2>
+    <main className="page">
+      <div className="container">
+        <h1 className="page-title">검색</h1>
+        <p className="page-desc mb-4">물건 이름, 설명, 장소로 찾을 수 있어요.</p>
 
-      <input
-        type="text"
-        className="search-bar"
-        placeholder="물건 이름, 설명, 장소로 검색해 보세요"
-        value={searchText}
-        onChange={(e) => handleSearch(e.target.value)}
-      />
+        <div className="search-box">
+          <input
+            type="search"
+            className="form-control"
+            placeholder="예: 충전기, 우산, 학생회관"
+            value={searchText}
+            onChange={(e) => handleSearch(e.target.value)}
+            aria-label="검색어"
+          />
+        </div>
 
-      <h3 className="recent-title">
-        {searchText === "" ? "최근 올라온 글" : `'${searchText}' 검색 결과`}
-      </h3>
+        <h2 className="search-result-title">
+          {searchText === "" ? "최근 올라온 글" : `'${searchText}' 검색 결과 ${items.length}개`}
+        </h2>
 
-      {loading && <p className="text-center text-muted">검색 중...</p>}
+        {loading && <p className="notice">찾는 중...</p>}
 
-      {loading === false && searchText !== "" && items.length === 0 && (
-        <p className="text-center text-muted">검색 결과가 없어요.</p>
-      )}
-
-      <div className="row g-4">
-        {list.map((item) => (
-          <div className="col-12 col-md-6 col-lg-4" key={item.id}>
-            <ItemCard item={item} />
+        {loading === false && searchText !== "" && items.length === 0 && (
+          <div className="notice">
+            <p className="mb-3">찾는 물건이 아직 없어요. 직접 부탁하는 글을 올려 보세요.</p>
+            <Link className="btn btn-outline-primary" to="/report-found?type=borrow">
+              빌려주세요 글쓰기
+            </Link>
           </div>
-        ))}
-      </div>
+        )}
 
-      <div className="text-center mt-5">
-        <Link className="btn search-write-btn" to="/report-found">
-          찾는 물건이 없나요? 글쓰기
-        </Link>
+        <div className="row g-3">
+          {list.map((item) => (
+            <div className="col-12 col-md-6 col-lg-4" key={item.id}>
+              <ItemCard item={item} />
+            </div>
+          ))}
+        </div>
       </div>
     </main>
   );

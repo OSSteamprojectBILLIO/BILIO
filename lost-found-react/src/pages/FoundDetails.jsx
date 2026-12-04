@@ -5,6 +5,9 @@ import ItemBadges from "../components/ItemBadges";
 import { STATUS_LABEL, NEXT_STATUS, NEXT_BUTTON_TEXT } from "../constants/status";
 import { formatDate, formatPhone } from "../utils/format";
 
+// 대여 상태 순서 (상세 화면 단계 표시용)
+const STATUS_ORDER = ["available", "renting", "returned"];
+
 export default function FoundItemDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -78,52 +81,101 @@ export default function FoundItemDetails() {
     }
   }
 
-  if (loading) return <p className="loading">불러오는 중...</p>;
-  if (error) return <p className="error">{error}</p>;
+  if (loading) return <p className="page notice">불러오는 중...</p>;
+  if (error) return <p className="page notice notice-error">{error}</p>;
+
+  const status = STATUS_LABEL[item.status] ? item.status : "available";
 
   return (
-    <div className="found-detail-page">
-      <div className="found-detail-card">
-        <ItemBadges item={item} />
-
-        <h2>{item.title}</h2>
-
-        <p className={`status-badge status-${item.status}`}>
-          {STATUS_LABEL[item.status] || "모집 중"}
-        </p>
-
-        <p><strong>설명:</strong> {item.description || "설명이 없어요."}</p>
-        <p><strong>장소:</strong> {item.location}</p>
-        <p><strong>작성자:</strong> {item.name || "이름 없음"}</p>
-        <p><strong>연락처:</strong> {formatPhone(item.phone)}</p>
-        <p><strong>날짜:</strong> {formatDate(item.date_found)}</p>
-
-        {item.photo && (
-          <img
-            src={`/uploads/${item.photo}`}
-            alt={item.title}
-            className="found-detail-image"
-          />
-        )}
-
-        {NEXT_STATUS[item.status] && (
-          <button
-            className="status-btn"
-            onClick={handleStatusChange}
-            disabled={updating}
-          >
-            {updating ? "변경 중..." : NEXT_BUTTON_TEXT[item.status]}
-          </button>
-        )}
-
-        <button className="claim-btn" onClick={handleHide} disabled={hiding}>
-          {hiding ? "처리 중..." : "글 내리기"}
-        </button>
-
-        <Link to="/found-items" className="back-btn">
+    <main className="page">
+      <div className="container detail">
+        <Link to="/found-items" className="detail-back">
           ← 목록으로
         </Link>
+
+        <div className="row g-4">
+          {/* 왼쪽: 글 내용 */}
+          <article className="col-lg-8">
+            <div className="box">
+              <ItemBadges item={item} />
+              <h1 className="detail-title">{item.title}</h1>
+
+              <p className="detail-desc">{item.description || "설명이 없어요."}</p>
+
+              {item.photo && (
+                <img
+                  src={`/uploads/${item.photo}`}
+                  alt={item.title}
+                  className="detail-image"
+                />
+              )}
+
+              <dl className="detail-info">
+                <dt>장소</dt>
+                <dd>{item.location}</dd>
+                <dt>날짜</dt>
+                <dd>{formatDate(item.date_found)}</dd>
+                <dt>작성자</dt>
+                <dd>{item.name || "이름 없음"}</dd>
+                <dt>연락처</dt>
+                <dd>
+                  <a href={`tel:${String(item.phone || "").replace(/\D/g, "")}`}>
+                    {formatPhone(item.phone)}
+                  </a>
+                </dd>
+              </dl>
+            </div>
+          </article>
+
+          {/* 오른쪽: 대여 상태와 버튼 */}
+          <aside className="col-lg-4">
+            <div className="box detail-side">
+              <p className="detail-side-label">대여 상태</p>
+
+              {/* F3: 모집 중 → 대여 중 → 반납 완료 중 어디까지 왔는지 */}
+              <ol className="status-steps">
+                {STATUS_ORDER.map((key, index) => (
+                  <li
+                    key={key}
+                    className={
+                      index < STATUS_ORDER.indexOf(status)
+                        ? "done"
+                        : key === status
+                        ? "current"
+                        : ""
+                    }
+                  >
+                    {STATUS_LABEL[key]}
+                  </li>
+                ))}
+              </ol>
+
+              {NEXT_STATUS[status] ? (
+                <>
+                  <button
+                    className="btn btn-primary w-100"
+                    onClick={handleStatusChange}
+                    disabled={updating}
+                  >
+                    {updating ? "바꾸는 중..." : NEXT_BUTTON_TEXT[status]}
+                  </button>
+                  <p className="detail-side-help">
+                    물건을 주고받은 뒤에 눌러서 다음 단계로 바꿔 주세요.
+                  </p>
+                </>
+              ) : (
+                <p className="detail-side-done">반납까지 끝난 글이에요.</p>
+              )}
+
+              <hr />
+
+              <button className="btn-hide" onClick={handleHide} disabled={hiding}>
+                {hiding ? "내리는 중..." : "이 글 내리기"}
+              </button>
+            </div>
+          </aside>
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

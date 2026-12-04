@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { TYPE_LABEL, CATEGORY_LABEL } from "../constants/item";
+import { TYPE_LABEL, TYPE_DESC, CATEGORY_LABEL, CATEGORY_ICON } from "../constants/item";
 import "./ReportFound.css";
-import "./BilioForm.css"; // BILIO 글쓰기 폼 추가 스타일
 
 // 처음 폼 값 (등록 후에도 이 값으로 비움)
 const EMPTY_FORM = {
@@ -19,6 +18,19 @@ const EMPTY_FORM = {
 
 // 전화번호: 하이픈을 빼고 0으로 시작하는 9~11자리 (서버와 같은 규칙)
 const PHONE_RULE = /^0\d{8,10}$/;
+
+// 글 유형에 따라 바뀌는 안내 문구
+const DATE_LABEL = {
+  borrow: "필요한 날",
+  lend: "빌려줄 수 있는 날",
+  share: "나눔 날짜",
+};
+
+const DESC_PLACEHOLDER = {
+  borrow: "언제까지, 어떤 물건이 필요한지 적어 주세요",
+  lend: "물건 상태, 빌려줄 수 있는 기간 등을 적어 주세요",
+  share: "물건 상태, 받아 가는 방법 등을 적어 주세요",
+};
 
 export default function ReportFound() {
   const navigate = useNavigate();
@@ -110,7 +122,7 @@ export default function ReportFound() {
         navigate("/found-items");
       }, 1500);
     } catch (err) {
-      setError("등록하지 못했어요. 잠시 후 다시 시도해 주세요.");
+      setError("글을 올리지 못했어요. 잠시 후 다시 시도해 주세요.");
       console.error(err);
     } finally {
       setSubmitting(false);
@@ -118,140 +130,193 @@ export default function ReportFound() {
   };
 
   return (
-    <div className="found-form-page">
-      <h2 className="form-title">BILIO 글쓰기</h2>
+    <main className="page">
+      <div className="container write">
+        <h1 className="page-title">글쓰기</h1>
+        <p className="page-desc mb-4">필요한 물건을 부탁하거나, 빌려줄 물건을 올려 주세요.</p>
 
-      <form className="found-form" onSubmit={handleSubmit} noValidate>
-        <label>글 유형</label>
-        <div className="type-group">
-          {Object.entries(TYPE_LABEL).map(([value, label]) => (
-            <label
-              key={value}
-              className={formData.type === value ? "type-option selected" : "type-option"}
-            >
+        <form className="box" onSubmit={handleSubmit} noValidate>
+          {/* 1. 글 유형: 카드처럼 생긴 라디오 버튼 */}
+          <fieldset className="mb-4">
+            <legend className="form-label">어떤 글인가요?</legend>
+            <div className="type-options">
+              {Object.entries(TYPE_LABEL).map(([value, label]) => (
+                <label
+                  key={value}
+                  className={`type-option type-option-${value} ${
+                    formData.type === value ? "selected" : ""
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="type"
+                    value={value}
+                    checked={formData.type === value}
+                    onChange={handleChange}
+                  />
+                  <strong>{label}</strong>
+                  <span>{TYPE_DESC[value]}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          {/* 2. 물건 정보 */}
+          <div className="row g-3">
+            <div className="col-md-7">
+              <label htmlFor="item" className="form-label">
+                물건 이름
+              </label>
               <input
-                type="radio"
-                name="type"
-                value={value}
-                checked={formData.type === value}
+                id="item"
+                type="text"
+                name="item"
+                className="form-control"
+                value={formData.item}
+                onChange={handleChange}
+                placeholder="예: C타입 충전기"
+              />
+            </div>
+
+            <div className="col-md-5">
+              <label htmlFor="category" className="form-label">
+                종류
+              </label>
+              <select
+                id="category"
+                name="category"
+                className="form-select"
+                value={formData.category}
+                onChange={handleChange}
+              >
+                {Object.entries(CATEGORY_LABEL).map(([value, label]) => (
+                  <option key={value} value={value}>
+                    {CATEGORY_ICON[value]} {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="col-12">
+              <label htmlFor="description" className="form-label">
+                설명 <span className="optional">(선택)</span>
+              </label>
+              <textarea
+                id="description"
+                name="description"
+                rows="4"
+                className="form-control"
+                value={formData.description}
+                onChange={handleChange}
+                placeholder={DESC_PLACEHOLDER[formData.type]}
+              ></textarea>
+            </div>
+
+            <div className="col-md-7">
+              <label htmlFor="location" className="form-label">
+                장소
+              </label>
+              <input
+                id="location"
+                type="text"
+                name="location"
+                className="form-control"
+                value={formData.location}
+                onChange={handleChange}
+                placeholder="예: 한동대학교 학생회관"
+              />
+            </div>
+
+            <div className="col-md-5">
+              <label htmlFor="date" className="form-label">
+                {DATE_LABEL[formData.type]}
+              </label>
+              <input
+                id="date"
+                type="date"
+                name="date"
+                className="form-control"
+                value={formData.date}
                 onChange={handleChange}
               />
-              {label}
-            </label>
-          ))}
-        </div>
+            </div>
 
-        <label htmlFor="item">물건 이름</label>
-        <input
-          id="item"
-          type="text"
-          name="item"
-          value={formData.item}
-          onChange={handleChange}
-          placeholder="예: C타입 충전기"
-        />
+            <div className="col-md-7">
+              <label htmlFor="phone" className="form-label">
+                연락처
+              </label>
+              <input
+                id="phone"
+                type="tel"
+                name="phone"
+                className="form-control"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="010-1234-5678"
+              />
+            </div>
+            <div className="col-md-5">
+              <label htmlFor="name" className="form-label">
+                이름
+              </label>
+              <input
+                id="name"
+                type="text"
+                name="name"
+                className="form-control"
+                value={formData.name}
+                onChange={handleChange}
+                placeholder="이름 또는 닉네임"
+              />
+            </div>
 
-        <label htmlFor="category">종류</label>
-        <select
-          id="category"
-          name="category"
-          className="form-select"
-          value={formData.category}
-          onChange={handleChange}
-        >
-          {Object.entries(CATEGORY_LABEL).map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
+          </div>
 
-        <label htmlFor="description">설명</label>
-        <textarea
-          id="description"
-          name="description"
-          rows="3"
-          value={formData.description}
-          onChange={handleChange}
-          placeholder="물건 상태, 빌려줄 수 있는 기간 등을 적어 주세요"
-        ></textarea>
+          {/* 3. 급해요 */}
+          <label className="urgent-row">
+            <input
+              type="checkbox"
+              name="urgent"
+              className="form-check-input"
+              checked={formData.urgent}
+              onChange={handleChange}
+            />
+            <span>
+              <strong>급해요</strong>
+              목록에서 빨간 표시로 눈에 띄게 보여요
+            </span>
+          </label>
 
-        <label htmlFor="location">장소</label>
-        <input
-          id="location"
-          type="text"
-          name="location"
-          value={formData.location}
-          onChange={handleChange}
-          placeholder="예: 한동대학교 학생회관"
-        />
+          {error && (
+            <p className="form-error" role="alert">
+              {error}
+            </p>
+          )}
 
-        <label className="check-row">
-          <input
-            type="checkbox"
-            name="urgent"
-            checked={formData.urgent}
-            onChange={handleChange}
-          />
-          급해요 (목록에서 눈에 띄게 표시돼요)
-        </label>
-
-        <label htmlFor="phone">연락처</label>
-        <input
-          id="phone"
-          type="tel"
-          name="phone"
-          value={formData.phone}
-          onChange={handleChange}
-          placeholder="010-1234-5678"
-        />
-
-        <label htmlFor="name">이름</label>
-        <input
-          id="name"
-          type="text"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          placeholder="이름 또는 닉네임"
-        />
-
-        <label htmlFor="date">날짜</label>
-        <input
-          id="date"
-          type="date"
-          name="date"
-          value={formData.date}
-          onChange={handleChange}
-        />
-
-        {error && (
-          <p className="form-error" role="alert">
-            {error}
-          </p>
-        )}
-
-        <button type="submit" className="btn submit-btn" disabled={submitting}>
-          {submitting ? "등록 중..." : "등록하기"}
-        </button>
-      </form>
+          <div className="write-submit">
+            <button type="submit" className="btn btn-primary btn-lg" disabled={submitting}>
+              {submitting ? "올리는 중..." : "글 올리기"}
+            </button>
+          </div>
+        </form>
+      </div>
 
       {success && (
         <div className="popup">
           <div className="popup-box">
-            <p>글이 등록됐어요 ✔</p>
+            <p>글을 올렸어요</p>
             <button
-              className="close-btn"
+              className="btn btn-primary w-100"
               onClick={() => {
                 setSuccess(false);
                 navigate("/found-items");
               }}
             >
-              확인
+              목록에서 보기
             </button>
           </div>
         </div>
       )}
-    </div>
+    </main>
   );
 }

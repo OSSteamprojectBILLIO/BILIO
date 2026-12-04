@@ -1,43 +1,84 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
+import ItemBadges from "../components/ItemBadges";
+import { formatDate } from "../utils/format";
 
 export default function Home() {
-  return (
-    <main className="home-container">
-      <section className="hero container">
-        <div className="card home-card shadow-sm border-0">
-          <div className="card-body p-4 p-md-5">
-            <h1 className="home-title fw-bold">필요할 땐, BILIO</h1>
+  const [recent, setRecent] = useState([]);
+  const [loaded, setLoaded] = useState(false);
 
-            <p className="home-description">
-              충전기, 상비약, 체육용품처럼 잠깐 필요한 물건을
-              <br />
-              한동대 친구들과 빌리고, 빌려주고, 나눠요.
+  // 홈 오른쪽에 보여줄 최근 글
+  useEffect(() => {
+    async function loadRecent() {
+      try {
+        const res = await fetch("/api/search/recent");
+        const data = await res.json();
+        setRecent(Array.isArray(data) ? data.slice(0, 4) : []);
+      } catch (err) {
+        setRecent([]);
+      } finally {
+        setLoaded(true);
+      }
+    }
+    loadRecent();
+  }, []);
+
+  return (
+    <main className="page home">
+      <div className="container">
+        <div className="row g-5 align-items-center">
+          <section className="col-lg-6">
+            <h1 className="home-title">필요할 땐, BILIO</h1>
+            <p className="home-desc">
+              충전기가 갑자기 꺼졌을 때, 시험 날 계산기를 두고 왔을 때.{" "}
+              <br className="d-none d-md-inline" />
+              한동대 친구들에게 잠깐 빌리고, 안 쓰는 물건은 나눠요.
             </p>
 
-            <div className="row g-3 justify-content-center mt-4">
-              <div className="col-12 col-sm-6 col-md-5">
-                <Link className="btn home-btn w-100" to="/report-found?type=borrow">
-                  빌려주세요
-                </Link>
-              </div>
-
-              <div className="col-12 col-sm-6 col-md-5">
-                <Link className="btn home-btn w-100" to="/report-found?type=lend">
-                  빌려줄게요 · 나눔
-                </Link>
-              </div>
-            </div>
-
-            {/* 물건 둘러보기 버튼 중앙 정렬 */}
-            <div className="mt-4 text-center">
-              <Link className="btn home-btn-secondary" to="/found-items">
-                물건 둘러보기
+            <div className="home-actions">
+              <Link className="btn btn-primary btn-lg" to="/report-found?type=borrow">
+                빌려주세요 글쓰기
+              </Link>
+              <Link className="btn btn-outline-primary btn-lg" to="/report-found?type=lend">
+                빌려줄게요·나눔 글쓰기
               </Link>
             </div>
-          </div>
+
+            <p className="home-sub">
+              먼저 둘러보고 싶다면 <Link to="/found-items">물건 목록</Link>에서 올라온 글을 볼 수 있어요.
+            </p>
+          </section>
+
+          <section className="col-lg-6">
+            <div className="recent-box">
+              <div className="recent-head">
+                <h2>방금 올라온 글</h2>
+                <Link to="/found-items">전체 보기</Link>
+              </div>
+
+              {loaded && recent.length === 0 && (
+                <p className="recent-empty">아직 올라온 글이 없어요. 첫 글을 올려 보세요.</p>
+              )}
+
+              <ul className="recent-list">
+                {recent.map((item) => (
+                  <li key={item.id}>
+                    <Link to={`/found/${item.id}`} className="recent-item">
+                      <ItemBadges item={item} showCategory={false} />
+                      <strong>{item.title}</strong>
+                      <span className="recent-meta">
+                        {item.location}
+                        <span className="recent-date">{formatDate(item.date_found, true)}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     </main>
   );
 }
