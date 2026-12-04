@@ -1,0 +1,62 @@
+
+.kakao-map-section {
+  margin-top: 28px;
+}
+
+.kakao-map-section h2 {
+  margin-bottom: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text, #333);
+}
+
+.kakao-map-container {
+  width: 100%;
+  height: 350px;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
+  overflow: hidden;
+}
+
+.kakao-map-message {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #f7f7f7;
+  color: #666;
+  font-size: 14px;
+}
+
+.kakao-map-error {
+  color: #d9534f;
+}
+
+.kakao-map-place-list {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kakao-map-place-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #eee;
+}
+
+.kakao-map-place-list li strong {
+  font-size: 14px;
+  color: #333;
+}
+
+.kakao-map-place-list li span {
+  font-size: 13px;
+  color: #777;
+}
+
+@media (max-width: 768px) {
+  .kakao-map-container {
+    height: 280px;
+  }
+}
