@@ -4,6 +4,7 @@ import "./FoundDetails.css";
 import ItemBadges from "../components/ItemBadges";
 import { STATUS_LABEL, NEXT_STATUS, NEXT_BUTTON_TEXT } from "../constants/status";
 import { formatDate, formatPhone } from "../utils/format";
+import KakaoMap from "../components/KakaoMap";
 
 // 대여 상태 순서 (상세 화면 단계 표시용)
 const STATUS_ORDER = ["available", "renting", "returned"];
@@ -124,6 +125,7 @@ export default function FoundItemDetails() {
                   </a>
                 </dd>
               </dl>
+              <KakaoMap location={item.location} />
             </div>
           </article>
 
