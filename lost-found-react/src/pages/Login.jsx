@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Login.css";
 
 export default function Login() {
@@ -16,7 +16,7 @@ export default function Login() {
     setError("");
 
     if (!email || !password) {
-      setError("All fields are required.");
+      setError("이메일과 비밀번호를 모두 입력해 주세요.");
       return;
     }
 
@@ -30,7 +30,12 @@ export default function Login() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.message || "Invalid email or password.");
+        // 400: 이메일·비밀번호가 틀림, 그 외: 서버 문제
+        setError(
+          response.status === 400
+            ? "이메일 또는 비밀번호가 맞지 않아요."
+            : "로그인하지 못했어요. 잠시 후 다시 시도해 주세요."
+        );
         return;
       }
 
@@ -49,7 +54,7 @@ export default function Login() {
       setSuccess(true);
 
     } catch (err) {
-      setError("Something went wrong. Try again.");
+      setError("문제가 생겼어요. 잠시 후 다시 시도해 주세요.");
     }
   };
 
@@ -61,23 +66,23 @@ export default function Login() {
   return (
     <div className="login-page">
 
-      <h2 className="login-title">Login</h2>
+      <h2 className="login-title">로그인</h2>
 
       <form className="login-form" onSubmit={handleSubmit}>
 
-        <label>Email / Username:</label>
+        <label>이메일</label>
         <input
-          type="text"
-          placeholder="Enter your email or name"
+          type="email"
+          placeholder="가입한 이메일을 입력하세요"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
 
-        <label>Password:</label>
+        <label>비밀번호</label>
         <div className="password-wrapper">
           <input
             type={showPass ? "text" : "password"}
-            placeholder="Enter password"
+            placeholder="비밀번호를 입력하세요"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
@@ -85,6 +90,8 @@ export default function Login() {
           <span
             className="toggle-pass"
             onClick={() => setShowPass(!showPass)}
+            role="button"
+            aria-label={showPass ? "비밀번호 숨기기" : "비밀번호 보기"}
           >
             {showPass ? "🙈" : "👁️"}
           </span>
@@ -93,20 +100,20 @@ export default function Login() {
         {error && <p className="error-text">{error}</p>}
 
         <button className="btn login-btn" type="submit">
-          Login
+          로그인
         </button>
 
         <p className="switch-link">
-          Don’t have an account? <a href="/signup">Sign Up</a>
+          아직 계정이 없나요? <Link to="/signup">회원가입</Link>
         </p>
       </form>
 
       {success && (
         <div className="popup">
           <div className="popup-box">
-            <p>Login Successful ✔</p>
+            <p>로그인됐어요 ✔</p>
             <button className="close-btn" onClick={handlePopupClose}>
-              OK
+              확인
             </button>
           </div>
         </div>

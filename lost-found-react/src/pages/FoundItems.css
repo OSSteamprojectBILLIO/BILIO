@@ -2,7 +2,9 @@
   background-color: #F6F4EB;
   width: 100%;
   min-height: 100vh;
-  padding: 40px 0;
+  /* 좌우 여백은 Bootstrap container 값을 그대로 씀 (휴대폰에서 글자가 화면 끝에 붙지 않도록) */
+  padding-top: 40px;
+  padding-bottom: 40px;
   text-align: center;
 }
 
@@ -45,42 +47,18 @@
   color: #333;
 }
 
-/* Dropdown */
-.dropdown {
-  margin-top: 25px;
-}
-
-.dropbtn {
-  background-color: #94b9d6;
-  color: #333;
-  padding: 10px 22px;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
+/* 글쓰기 버튼 (BILIO 기본 색) */
+.found-write-btn.btn {
+  background-color: #749BC2;
+  border-color: #749BC2;
+  color: #ffffff;
   font-weight: 700;
-  font-size: 1rem;
-}
-
-/* Dropdown Content */
-.dropdown-content {
-  margin-top: 10px;
-  background-color: white;
-  width: 200px;
-  margin-left: auto;
-  margin-right: auto;
+  padding: 8px 20px;
   border-radius: 10px;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
-  padding: 8px 0;
 }
 
-.dropdown-content a {
-  display: block;
-  padding: 10px 12px;
-  text-decoration: none;
-  color: #333;
-  font-weight: 500;
-}
-
-.dropdown-content a:hover {
-  background-color: #f2f2f2;
+.found-write-btn.btn:hover {
+  background-color: #5e8cb0;
+  border-color: #5e8cb0;
+  color: #ffffff;
 }

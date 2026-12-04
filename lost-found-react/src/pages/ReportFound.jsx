@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { TYPE_LABEL, CATEGORY_LABEL } from "../constants/item";
 import "./ReportFound.css";
 import "./BilioForm.css"; // BILIO 글쓰기 폼 추가 스타일
@@ -23,7 +23,17 @@ const PHONE_RULE = /^0\d{8,10}$/;
 export default function ReportFound() {
   const navigate = useNavigate();
 
-  const [formData, setFormData] = useState(EMPTY_FORM);
+  // 주소에 ?type=borrow 처럼 글 유형이 있으면 그 유형을 미리 선택 (홈의 [빌려주세요] 버튼)
+  const [searchParams] = useSearchParams();
+  const typeFromUrl = searchParams.get("type");
+  const startType = Object.keys(TYPE_LABEL).includes(typeFromUrl) ? typeFromUrl : "lend";
+
+  // 로그인한 사람 이름은 미리 채워 둠 (바꿔서 써도 됨)
+  const [formData, setFormData] = useState({
+    ...EMPTY_FORM,
+    type: startType,
+    name: localStorage.getItem("username") || "",
+  });
   const [error, setError] = useState(""); // 화면에 보여줄 오류 문구
   const [submitting, setSubmitting] = useState(false); // 등록 중에는 버튼을 막음
   const [success, setSuccess] = useState(false);
@@ -34,6 +44,11 @@ export default function ReportFound() {
       navigate("/login");
     }
   }, [navigate]);
+
+  // 메뉴의 [글쓰기]와 홈의 [빌려주세요]처럼 주소만 바뀌어도 선택이 따라가도록
+  useEffect(() => {
+    setFormData((prev) => ({ ...prev, type: startType }));
+  }, [startType]);
 
   // 체크박스는 checked, 나머지는 value를 저장
   const handleChange = (e) => {
@@ -103,10 +118,10 @@ export default function ReportFound() {
   };
 
   return (
-    <div className="lost-form-page">
+    <div className="found-form-page">
       <h2 className="form-title">BILIO 글쓰기</h2>
 
-      <form className="lost-form" onSubmit={handleSubmit} noValidate>
+      <form className="found-form" onSubmit={handleSubmit} noValidate>
         <label>글 유형</label>
         <div className="type-group">
           {Object.entries(TYPE_LABEL).map(([value, label]) => (

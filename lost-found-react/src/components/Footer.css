@@ -21,3 +21,9 @@
   font-weight: 500;
   color: #2b4552;
 }
+
+.footer .footer-credit {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 400;
+}

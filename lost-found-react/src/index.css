@@ -12,13 +12,15 @@ body {
   background-color: #F6F4EB;
   font-family: "Segoe UI", Arial, sans-serif;
   color: #333;
+  /* 한국어가 단어 중간에서 줄바꿈되지 않도록 */
+  word-break: keep-all;
 }
 
 /* Root container */
 #root {
   width: 100%;
   min-height: 100vh;
-
+}
 
 /* F3 대여 상태 표시 */
 .status-badge {
@@ -61,6 +63,4 @@ body {
 .status-btn:disabled {
   opacity: 0.6;
   cursor: default;
-}
-
 }

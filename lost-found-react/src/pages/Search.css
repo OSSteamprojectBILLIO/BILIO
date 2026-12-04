@@ -25,91 +25,27 @@
   font-size: 1rem;
 }
 
-/* Match LostItems layout */
-.item-list {
-  width: 90%;
-  max-width: 900px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-/* Match LostItems card design */
-.item-card {
-  background-color: #A6C8DF;
-  padding: 20px;
-  border-radius: 12px;
-  text-align: left;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-}
-
-.item-card h3 {
-  margin-bottom: 5px;
+/* 최근 글 / 검색 결과 제목 */
+.recent-title {
+  color: #2b4552;
   font-size: 1.2rem;
   font-weight: 700;
-  color: #2b4552;
+  margin: 10px 0 20px;
+  text-align: left;
 }
 
-.item-card p {
-  margin: 0;
-  color: #333;
-}
-
-/* Make card clickable without underline */
-.item-card-link {
-  text-decoration: none;
-  color: inherit;
-}
-
-/* Hover effect */
-.item-card-link:hover .item-card {
-  box-shadow: 0 6px 12px rgba(0,0,0,0.25);
-  transform: translateY(-2px);
-  transition: all 0.2s ease-in-out;
-}
-
-/* Dropdown styling */
-.dropdown {
-  text-align: center;
-  margin-top: 30px;
-}
-
-.dropbtn {
-  background-color: #94b9d6;
-  color: #333;
-  padding: 12px 25px;
-  border: none;
+/* 글쓰기 버튼 (BILIO 기본 색) */
+.search-write-btn.btn {
+  background-color: #a0c8e0;
+  border-color: #a0c8e0;
+  color: #333333;
+  font-weight: 700;
+  padding: 10px 24px;
   border-radius: 10px;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 1rem;
 }
 
-.dropdown-content {
-  margin: 10px auto 0;
-  background-color: white;
-  width: 200px;
-  border-radius: 10px;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
-  padding: 8px 0;
-}
-
-.dropdown-content a {
-  display: block;
-  padding: 10px 12px;
-  text-decoration: none;
-  color: #333;
-  font-weight: 500;
-}
-
-.dropdown-content a:hover {
-  background-color: #f2f2f2;
-}
-
-/* Optional image style */
-.item-card img {
-  max-width: 100%;
-  border-radius: 10px;
-  margin-bottom: 10px;
+.search-write-btn.btn:hover {
+  background-color: #8db6ce;
+  border-color: #8db6ce;
+  color: #333333;
 }

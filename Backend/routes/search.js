@@ -2,116 +2,53 @@ const express = require("express");
 const router = express.Router();
 const pool = require("../db");
 
-// Search lost + found items
-router.get("/", async (req, res) => {
-  const query = req.query.q; // keyword
+// BILIO 글(found_items)만 검색 / 최근 글 조회
+// 목록 카드에 유형·종류·급해요·상태 배지를 똑같이 보여주기 위해 같은 칸을 돌려줌
+// (원본 분실물 lost_items는 화면에서 쓰지 않아 검색에서 뺌)
+const CARD_COLUMNS =
+  "id, title, description, location, name, date_found, type, category, urgent, status";
 
-  if (!query || query.trim() === "") {
+// GET /api/search?q=충전기
+router.get("/", async (req, res) => {
+  const query = String(req.query.q || "").trim();
+
+  if (query === "") {
     return res.json([]);
   }
 
+  const keyword = `%${query}%`;
+
   try {
-    // Search Lost Items
-    const [lost] = await pool.query(
-      `SELECT id, title, description, location, 'lost' AS type 
-       FROM lost_items 
-       WHERE title LIKE ? OR description LIKE ? OR location LIKE ?`,
-      [`%${query}%`, `%${query}%`, `%${query}%`]
+    const [rows] = await pool.query(
+      `SELECT ${CARD_COLUMNS}
+       FROM found_items
+       WHERE claimed = FALSE
+         AND (title LIKE ? OR description LIKE ? OR location LIKE ?)
+       ORDER BY id DESC`,
+      [keyword, keyword, keyword]
     );
-
-    // Search Found Items
-    const [found] = await pool.query(
-      `SELECT id, title, description, location, 'found' AS type 
-       FROM found_items 
-       WHERE title LIKE ? OR description LIKE ? OR location LIKE ?`,
-      [`%${query}%`, `%${query}%`, `%${query}%`]
-    );
-
-    // Combine results
-    const results = [...lost, ...found];
-
-    res.json(results);
-
+    res.json(rows);
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Search failed" });
   }
 });
 
+// GET /api/search/recent : 최근 올라온 글 6개
 router.get("/recent", async (req, res) => {
   try {
-    const sql = `
-      SELECT id, title, description, location, created_at, 'lost' AS type
-      FROM lost_items
-      
-      UNION ALL
-      
-      SELECT id, title, description, location, created_at, 'found' AS type
-      FROM found_items
-      
-      ORDER BY created_at DESC
-      LIMIT 4;
-    `;
-
-    const [rows] = await pool.query(sql);
+    const [rows] = await pool.query(
+      `SELECT ${CARD_COLUMNS}
+       FROM found_items
+       WHERE claimed = FALSE
+       ORDER BY id DESC
+       LIMIT 6`
+    );
     res.json(rows);
-
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Failed to fetch recent queries" });
+    res.status(500).json({ message: "Failed to fetch recent items" });
   }
 });
-
-
-router.get("/recent", async (req, res) => {
-  try {
-    const sql = `
-      SELECT id, title, description, location, created_at, 'lost' AS type
-      FROM lost_items
-      
-      UNION ALL
-      
-      SELECT id, title, description, location, created_at, 'found' AS type
-      FROM found_items
-      
-      ORDER BY created_at DESC
-      LIMIT 4;
-    `;
-
-    const [rows] = await pool.query(sql);
-    res.json(rows);
-
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Failed to fetch recent queries" });
-  }
-});
-
-
-// GET MOST RECENT 4 QUERIES (lost + found combined)
-router.get("/recent", async (req, res) => {
-  try {
-    const sql = `
-      SELECT id, title, description, location, created_at, 'lost' AS type
-      FROM lost_items
-      
-      UNION ALL
-      
-      SELECT id, title, description, location, created_at, 'found' AS type
-      FROM found_items
-      
-      ORDER BY created_at DESC
-      LIMIT 4;
-    `;
-
-    const [rows] = await pool.query(sql);
-    res.json(rows);
-
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Failed to fetch recent queries" });
-  }
-});
-
 
 module.exports = router;

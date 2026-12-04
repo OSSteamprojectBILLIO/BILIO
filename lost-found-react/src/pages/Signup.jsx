@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Signup.css";
 
 export default function Signup() {
@@ -34,17 +34,17 @@ export default function Signup() {
 
     // Basic validation
     if (!name || !email || !password || !confirmPass) {
-      setError("All fields are required.");
+      setError("모든 칸을 입력해 주세요.");
       return;
     }
 
     if (password.length < 6) {
-      setError("Password must be at least 6 characters.");
+      setError("비밀번호는 6자 이상이어야 해요.");
       return;
     }
 
     if (password !== confirmPass) {
-      setError("Passwords do not match.");
+      setError("비밀번호가 서로 달라요. 다시 확인해 주세요.");
       return;
     }
 
@@ -58,7 +58,12 @@ export default function Signup() {
       const data = await response.json();
 
       if (!response.ok) {
-        setError(data.message || "Signup failed");
+        // 400: 이미 가입된 이메일, 그 외: 서버 문제
+        setError(
+          response.status === 400
+            ? "이미 가입된 이메일이에요."
+            : "회원가입하지 못했어요. 잠시 후 다시 시도해 주세요."
+        );
         return;
       }
 
@@ -74,7 +79,7 @@ export default function Signup() {
       });
 
     } catch (err) {
-      setError("Something went wrong. Please try again.");
+      setError("문제가 생겼어요. 잠시 후 다시 시도해 주세요.");
     }
   };
 
@@ -86,35 +91,35 @@ export default function Signup() {
   return (
     <div className="signup-page">
 
-      <h2 className="signup-title">Sign Up</h2>
+      <h2 className="signup-title">회원가입</h2>
 
       <form className="signup-form" onSubmit={handleSubmit}>
         
-        <label>Full Name:</label>
+        <label>이름</label>
         <input
           type="text"
           name="name"
           value={formData.name}
-          placeholder="Enter your full name"
+          placeholder="이름을 입력하세요"
           onChange={handleChange}
         />
 
-        <label>Email:</label>
+        <label>이메일</label>
         <input
           type="email"
           name="email"
           value={formData.email}
-          placeholder="Enter your email"
+          placeholder="로그인할 때 쓸 이메일"
           onChange={handleChange}
         />
 
-        <label>Password:</label>
+        <label>비밀번호</label>
         <div className="password-wrapper">
           <input
             type={showPass ? "text" : "password"}
             name="password"
             value={formData.password}
-            placeholder="Create password"
+            placeholder="6자 이상"
             onChange={handleChange}
           />
           <span className="toggle-pass" onClick={() => setShowPass(!showPass)}>
@@ -122,13 +127,13 @@ export default function Signup() {
           </span>
         </div>
 
-        <label>Confirm Password:</label>
+        <label>비밀번호 확인</label>
         <div className="password-wrapper">
           <input
             type={showConfirm ? "text" : "password"}
             name="confirmPass"
             value={formData.confirmPass}
-            placeholder="Confirm password"
+            placeholder="한 번 더 입력"
             onChange={handleChange}
           />
           <span className="toggle-pass" onClick={() => setShowConfirm(!showConfirm)}>
@@ -139,10 +144,10 @@ export default function Signup() {
         {/* Error message */}
         {error && <p className="error-text">{error}</p>}
 
-        <button type="submit" className="btn signup-btn">Create Account</button>
+        <button type="submit" className="btn signup-btn">가입하기</button>
 
         <p className="switch-link">
-          Already have an account? <a href="/login">Login</a>
+          이미 계정이 있나요? <Link to="/login">로그인</Link>
         </p>
       </form>
 
@@ -150,9 +155,9 @@ export default function Signup() {
       {success && (
         <div className="popup">
           <div className="popup-box">
-            <p>Account Created Successfully ✔</p>
+            <p>회원가입이 완료됐어요 ✔</p>
             <button className="close-btn" onClick={handlePopupClose}>
-              OK
+              확인
             </button>
           </div>
         </div>

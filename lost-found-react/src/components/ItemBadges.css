@@ -1,0 +1,49 @@
+/* 글 유형 · 종류 · 급해요 배지 */
+.item-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.item-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* 빌려주세요 */
+.item-type-borrow {
+  background-color: #fde8d4;
+  color: #a4550a;
+}
+
+/* 빌려줄게요 */
+.item-type-lend {
+  background-color: #dde9f5;
+  color: #2f5d8a;
+}
+
+/* 나눔 */
+.item-type-share {
+  background-color: #ece3f5;
+  color: #6a3d9a;
+}
+
+.item-category {
+  background-color: #f1f1f1;
+  color: #555555;
+}
+
+.item-urgent {
+  background-color: #e74c3c;
+  color: #ffffff;
+}
+
+/* 급해요 글은 카드 테두리로도 눈에 띄게 */
+.item-card-urgent {
+  border: 2px solid #e74c3c !important;
+}

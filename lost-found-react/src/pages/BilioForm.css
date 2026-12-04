@@ -1,5 +1,5 @@
 /* BILIO 글쓰기 폼 (글 유형·종류·급해요·오류 문구) */
-.lost-form select {
+.found-form select {
   width: 100%;
   padding: 10px;
   margin-top: 5px;
@@ -16,7 +16,7 @@
   margin-top: 6px;
 }
 
-.lost-form .type-option {
+.found-form .type-option {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -28,19 +28,19 @@
   cursor: pointer;
 }
 
-.lost-form .type-option.selected {
+.found-form .type-option.selected {
   background-color: #749BC2;
   border-color: #749BC2;
   color: #ffffff;
 }
 
-.lost-form .type-option input,
-.lost-form .check-row input {
+.found-form .type-option input,
+.found-form .check-row input {
   width: auto;
   margin: 0;
 }
 
-.lost-form .check-row {
+.found-form .check-row {
   display: flex;
   align-items: center;
   gap: 8px;
