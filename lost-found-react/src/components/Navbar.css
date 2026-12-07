@@ -1,54 +1,76 @@
-/* 상단 메뉴: 흰 바탕 + 아래 선. 글쓰기만 초록 버튼으로 눈에 띄게 */
+/* 상단 메뉴: 흰 바탕 + 아래 선. 지금 보고 있는 메뉴는 버터색 알약, 글쓰기는 초록 버튼 */
 .bilio-navbar {
+  /* Bootstrap이 PC 메뉴 좌우 여백을 따로 정해서, 알약 모양이 되도록 값을 바꿈 */
+  --bs-navbar-nav-link-padding-x: 14px;
   background-color: #ffffff;
-  border-bottom: 1px solid var(--bilio-line);
+  border-bottom: 1.5px solid var(--bilio-line);
   padding-top: 10px;
   padding-bottom: 10px;
 }
 
 .bilio-logo {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
   margin-right: 0;
 }
 
 .bilio-logo strong {
+  font-family: var(--bilio-font-cute);
+  font-weight: 400;
   color: var(--bilio-brown);
-  font-size: 1.45rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-size: 1.7rem;
+  line-height: 1;
+  padding-top: 3px;
 }
 
 .bilio-logo span {
   color: var(--bilio-muted);
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.83rem;
+  font-weight: 600;
+  margin-left: 2px;
+  padding-top: 4px;
+}
+
+/* 로고에 마우스를 올리면 빵빵이가 살짝 기울어짐 */
+.bilio-logo .mascot {
+  transition: transform 0.2s ease;
+}
+
+.bilio-logo:hover .mascot {
+  transform: rotate(-8deg);
+}
+
+.bilio-navbar .navbar-nav {
+  gap: 2px;
 }
 
 .bilio-navbar .nav-link {
   color: var(--bilio-muted);
-  font-weight: 600;
-  padding: 6px 12px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
 }
 
 .bilio-navbar .nav-link:hover {
   color: var(--bilio-text);
+  background-color: var(--bilio-bg);
 }
 
 /* 지금 보고 있는 메뉴 */
 .bilio-navbar .nav-link.active {
-  color: var(--bilio-main);
+  color: var(--bilio-text);
+  background-color: var(--bilio-butter);
 }
 
 .bilio-write-btn {
-  padding: 7px 16px;
+  padding: 7px 18px;
   margin-left: 8px;
 }
 
 .bilio-user {
   color: var(--bilio-text);
-  font-weight: 600;
+  font-weight: 700;
   padding: 6px 4px 6px 16px;
 }
 
@@ -56,27 +78,23 @@
   border: none;
   background: none;
   color: var(--bilio-muted);
-  font-weight: 600;
-  padding: 6px 12px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
 }
 
 .bilio-logout-btn:hover {
   color: var(--bilio-text);
+  background-color: var(--bilio-bg);
 }
 
 .bilio-navbar .navbar-toggler {
-  border-color: var(--bilio-line);
+  border: 1.5px solid var(--bilio-line);
+  border-radius: 12px;
 }
 
 .bilio-navbar .navbar-toggler:focus {
-  box-shadow: 0 0 0 3px rgba(79, 107, 76, 0.2);
-}
-
-/* PC: 지금 보고 있는 메뉴 아래에 초록 밑줄 */
-@media (min-width: 768px) {
-  .bilio-navbar .nav-link.active {
-    box-shadow: inset 0 -2px 0 var(--bilio-main);
-  }
+  box-shadow: 0 0 0 4px rgba(79, 122, 75, 0.18);
 }
 
 /* 휴대폰: 펼친 메뉴는 세로 목록 */
@@ -87,10 +105,11 @@
 
   .bilio-navbar .navbar-nav {
     padding-top: 10px;
+    gap: 4px;
   }
 
   .bilio-navbar .nav-link {
-    padding: 10px 4px;
+    padding: 10px 14px;
   }
 
   .bilio-write-btn {
@@ -99,11 +118,11 @@
   }
 
   .bilio-user {
-    padding: 10px 4px 0;
+    padding: 10px 14px 0;
   }
 
   .bilio-logout-btn {
-    padding: 10px 4px;
+    padding: 10px 14px;
     text-align: left;
   }
 }

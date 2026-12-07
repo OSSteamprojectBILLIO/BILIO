@@ -1,6 +1,6 @@
 .bilio-footer {
-  border-top: 1px solid var(--bilio-line);
-  background-color: #f3eee4;
+  border-top: 1.5px solid var(--bilio-line);
+  background-color: #f8f0e2;
   padding: 24px 0 28px;
   font-size: 0.83rem;
   color: var(--bilio-muted);
@@ -10,8 +10,11 @@
   margin-bottom: 2px;
 }
 
+/* BILIO 글자는 위쪽 로고와 같은 글꼴(주아체) */
 .bilio-footer strong {
+  font-family: var(--bilio-font-cute);
+  font-weight: 400;
+  font-size: 1.05rem;
   color: var(--bilio-brown);
-  font-weight: 800;
   margin-right: 6px;
 }

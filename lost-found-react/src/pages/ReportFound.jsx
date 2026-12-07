@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { TYPE_LABEL, TYPE_DESC, CATEGORY_LABEL, CATEGORY_ICON } from "../constants/item";
+import { TYPE_LABEL, TYPE_DESC, TYPE_ICON, CATEGORY_LABEL, CATEGORY_ICON } from "../constants/item";
 import "./ReportFound.css";
 
 // 처음 폼 값 (등록 후에도 이 값으로 비움)
@@ -154,6 +154,9 @@ export default function ReportFound() {
                     checked={formData.type === value}
                     onChange={handleChange}
                   />
+                  <span className="type-option-icon" aria-hidden="true">
+                    {TYPE_ICON[value]}
+                  </span>
                   <strong>{label}</strong>
                   <span>{TYPE_DESC[value]}</span>
                 </label>

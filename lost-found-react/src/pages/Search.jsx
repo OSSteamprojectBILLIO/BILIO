@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Search.css";
 import ItemCard from "../components/ItemCard";
+import Mascot from "../components/Mascot";
 
 export default function Search() {
   const [searchText, setSearchText] = useState("");
@@ -70,6 +71,7 @@ export default function Search() {
 
         {loading === false && searchText !== "" && items.length === 0 && (
           <div className="notice">
+            <Mascot size={72} mood="oops" />
             <p className="mb-3">찾는 물건이 아직 없어요. 직접 부탁하는 글을 올려 보세요.</p>
             <Link className="btn btn-outline-primary" to="/report-found?type=borrow">
               빌려주세요 글쓰기

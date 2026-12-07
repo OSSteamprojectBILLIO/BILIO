@@ -5,6 +5,9 @@ import ItemBadges from "../components/ItemBadges";
 import { STATUS_LABEL, NEXT_STATUS, NEXT_BUTTON_TEXT } from "../constants/status";
 import { formatDate, formatPhone } from "../utils/format";
 import KakaoMap from "../components/KakaoMap";
+import Mascot from "../components/Mascot";
+import MascotBubble from "../components/MascotBubble";
+import { getItemMascot } from "../utils/mascot";
 
 // 대여 상태 순서 (상세 화면 단계 표시용)
 const STATUS_ORDER = ["available", "renting", "returned"];
@@ -83,9 +86,19 @@ export default function FoundItemDetails() {
   }
 
   if (loading) return <p className="page notice">불러오는 중...</p>;
-  if (error) return <p className="page notice notice-error">{error}</p>;
+  if (error)
+    return (
+      <main className="page notice notice-error">
+        <Mascot size={72} mood="oops" />
+        <p className="mb-3">{error}</p>
+        <Link to="/found-items" className="btn btn-outline-primary">
+          목록으로
+        </Link>
+      </main>
+    );
 
   const status = STATUS_LABEL[item.status] ? item.status : "available";
+  const mascot = getItemMascot({ ...item, status }); // 상태·날짜·급해요에 맞는 표정과 말
 
   return (
     <main className="page">
@@ -152,21 +165,25 @@ export default function FoundItemDetails() {
                 ))}
               </ol>
 
-              {NEXT_STATUS[status] ? (
-                <>
-                  <button
-                    className="btn btn-primary w-100"
-                    onClick={handleStatusChange}
-                    disabled={updating}
-                  >
-                    {updating ? "바꾸는 중..." : NEXT_BUTTON_TEXT[status]}
-                  </button>
-                  <p className="detail-side-help">
-                    물건을 주고받은 뒤에 눌러서 다음 단계로 바꿔 주세요.
-                  </p>
-                </>
-              ) : (
-                <p className="detail-side-done">반납까지 끝난 글이에요.</p>
+              {/* 빵빵이가 지금 상태에서 할 일을 알려줌 (규칙은 utils/mascot.js) */}
+              <div className="detail-mascot">
+                <MascotBubble mood={mascot.mood} message={mascot.message} size={56} />
+              </div>
+
+              {NEXT_STATUS[status] && (
+                <button
+                  className="btn btn-primary w-100"
+                  onClick={handleStatusChange}
+                  disabled={updating}
+                >
+                  {updating ? "바꾸는 중..." : NEXT_BUTTON_TEXT[status]}
+                </button>
+              )}
+
+              {status === "available" && (
+                <p className="detail-side-help">
+                  물건을 주고받은 뒤에 눌러서 대여 중으로 바꿔 주세요.
+                </p>
               )}
 
               <hr />

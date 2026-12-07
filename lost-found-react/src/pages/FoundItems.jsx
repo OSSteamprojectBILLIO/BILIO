@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import "./FoundItems.css";
 import ItemCard from "../components/ItemCard";
+import Mascot from "../components/Mascot";
 import { TYPE_LABEL, CATEGORY_LABEL, CATEGORY_ICON } from "../constants/item";
 
 // F3-2 필터: 주소(?type=borrow&urgent=true)에 조건을 저장해서
@@ -164,10 +165,16 @@ export default function FoundItems() {
           </div>
         )}
 
-        {loading === false && error && <p className="notice notice-error">{error}</p>}
+        {loading === false && error && (
+          <div className="notice notice-error">
+            <Mascot size={72} mood="oops" />
+            <p className="mb-0">{error}</p>
+          </div>
+        )}
 
         {loading === false && error === "" && items.length === 0 && (
           <div className="notice">
+            <Mascot size={72} mood="oops" />
             {hasFilter ? (
               <>
                 <p className="mb-3">조건에 맞는 글이 없어요.</p>

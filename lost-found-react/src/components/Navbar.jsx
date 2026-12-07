@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import Mascot from "./Mascot";
 import "./Navbar.css";
 
 export default function Navbar() {
@@ -36,6 +37,7 @@ export default function Navbar() {
       <nav className="navbar navbar-expand-md bilio-navbar">
         <div className="container">
           <Link className="navbar-brand bilio-logo" to="/" onClick={closeMenu}>
+            <Mascot size={36} />
             <strong>BILIO</strong>
             <span>한동대 물건 빌리기</span>
           </Link>
