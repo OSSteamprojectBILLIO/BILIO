@@ -1,12 +1,21 @@
 .home {
-  padding-top: 64px;
+  padding-top: 56px;
+}
+
+/* 빵빵이 + 말풍선 (모양은 MascotBubble.css) */
+.home-hello {
+  margin-bottom: 16px;
+}
+
+.home-hello .mascot-bubble-text {
+  font-size: 1.12rem;
 }
 
 .home-title {
-  font-size: clamp(2rem, 5vw, 2.8rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.25;
+  font-family: var(--bilio-font-cute);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  line-height: 1.2;
   margin-bottom: 16px;
 }
 
@@ -20,49 +29,86 @@
 .home-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
-.home-actions .btn {
-  font-size: 1rem;
-  padding: 12px 20px;
+/* 종류별로 둘러보기 */
+.home-categories {
+  margin-top: 32px;
 }
 
-.home-sub {
-  margin-top: 18px;
-  font-size: 0.92rem;
+.home-categories > p {
+  font-size: 0.88rem;
+  font-weight: 700;
   color: var(--bilio-muted);
+  margin-bottom: 10px;
 }
 
-.home-sub a {
+.home-category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px 6px 10px;
+  background-color: #ffffff;
+  border: 1.5px solid var(--bilio-line);
+  border-radius: 999px;
+  color: var(--bilio-text);
+  font-size: 0.9rem;
   font-weight: 600;
+  text-decoration: none;
+}
+
+.home-category:hover {
+  border-color: var(--bilio-butter-line);
+  background-color: var(--bilio-butter-soft);
+  color: var(--bilio-text);
+}
+
+.home-category:focus-visible {
+  outline: 3px solid rgba(79, 122, 75, 0.35);
+  outline-offset: 2px;
 }
 
 /* 오른쪽: 방금 올라온 글 */
 .recent-box {
   background-color: #ffffff;
-  border: 1px solid var(--bilio-line);
-  border-radius: 12px;
-  padding: 20px 20px 8px;
+  border: 1.5px solid var(--bilio-line);
+  border-radius: 24px;
+  box-shadow: 0 5px 0 var(--bilio-shadow);
+  padding: 22px 22px 10px;
 }
 
 .recent-head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 6px;
+  align-items: center;
+  margin-bottom: 8px;
 }
 
 .recent-head h2 {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-family: var(--bilio-font-cute);
+  font-weight: 400;
+  font-size: 1.35rem;
   margin: 0;
 }
 
 .recent-head a {
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 700;
   text-decoration: none;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--bilio-main-soft);
+}
+
+.recent-head a:hover {
+  background-color: var(--bilio-main-line);
 }
 
 .recent-list {
@@ -72,24 +118,28 @@
 }
 
 .recent-list li + li {
-  border-top: 1px solid var(--bilio-line);
+  border-top: 1.5px dashed var(--bilio-line);
 }
 
 .recent-item {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 14px 0;
+  gap: 5px;
+  margin: 0 -10px;
+  padding: 14px 10px;
+  border-radius: 14px;
   color: var(--bilio-text);
   text-decoration: none;
 }
 
-.recent-item strong {
-  font-weight: 700;
+.recent-item:hover {
+  background-color: var(--bilio-bg);
+  color: var(--bilio-text);
 }
 
-.recent-item:hover strong {
-  color: var(--bilio-main);
+.recent-item strong {
+  font-weight: 700;
+  font-size: 1.02rem;
 }
 
 .recent-meta {
@@ -105,14 +155,32 @@
 }
 
 .recent-empty {
+  text-align: center;
   color: var(--bilio-muted);
-  padding: 20px 0;
+  padding: 20px 0 16px;
+}
+
+.recent-empty .mascot {
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.recent-empty p {
   margin: 0;
 }
 
 @media (max-width: 575px) {
   .home {
-    padding-top: 36px;
+    padding-top: 28px;
+  }
+
+  .home-hello .mascot {
+    width: 64px;
+    height: 64px;
+  }
+
+  .home-hello .mascot-bubble-text {
+    font-size: 1rem;
   }
 
   .home-actions .btn {

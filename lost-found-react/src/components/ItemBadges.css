@@ -1,4 +1,4 @@
-/* 글 유형 색: 빌려주세요(브라운) / 빌려줄게요(세이지) / 나눔(꿀색) */
+/* 글 유형 스티커: 빌려주세요(브라운) / 빌려줄게요(세이지) / 나눔(버터) */
 .item-badges {
   display: flex;
   flex-wrap: wrap;
@@ -8,8 +8,9 @@
 
 .type-tag {
   display: inline-block;
-  padding: 2px 9px;
-  border-radius: 6px;
+  padding: 1px 10px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.6;
@@ -17,21 +18,25 @@
 
 .type-borrow {
   background-color: var(--bilio-brown-soft);
+  border-color: var(--bilio-brown-line);
   color: #7a4e2d;
 }
 
 .type-lend {
   background-color: var(--bilio-main-soft);
+  border-color: var(--bilio-main-line);
   color: #3f5e3c;
 }
 
 .type-share {
-  background-color: #f6edd3;
+  background-color: var(--bilio-butter-soft);
+  border-color: var(--bilio-butter-line);
   color: #7a5f12;
 }
 
 .urgent-tag {
   background-color: var(--bilio-red);
+  border-color: var(--bilio-red);
   color: #ffffff;
 }
 

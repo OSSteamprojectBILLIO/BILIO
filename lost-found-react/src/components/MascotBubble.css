@@ -1,0 +1,71 @@
+/* 빵빵이 + 말풍선: 왼쪽 캐릭터, 오른쪽 말풍선 */
+.mascot-bubble {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mascot-bubble .mascot {
+  flex-shrink: 0;
+}
+
+.mascot-bubble-text {
+  position: relative;
+  margin: 0;
+  padding: 9px 15px;
+  background-color: #ffffff;
+  border: 1.5px solid var(--bilio-line);
+  border-radius: 16px;
+  box-shadow: 0 3px 0 var(--bilio-shadow);
+  font-family: var(--bilio-font-cute);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--bilio-brown);
+  text-decoration: none;
+}
+
+/* 말풍선 꼬리: 네모 하나를 45도 돌려서 왼쪽·아래 테두리만 보이게 함
+   색은 inherit로 말풍선에서 물려받아서, 표정이 바뀌어 말풍선 색이 바뀌어도 꼬리 색이 같이 바뀜 */
+.mascot-bubble-text::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  background-color: inherit;
+  border-left: 1.5px solid;
+  border-bottom: 1.5px solid;
+  border-color: inherit;
+  transform: rotate(45deg);
+}
+
+/* 표정별 말풍선 색 */
+.mascot-bubble.is-worried .mascot-bubble-text {
+  background-color: var(--bilio-red-soft);
+  border-color: #f2c6bf;
+  box-shadow: 0 3px 0 #f2c6bf;
+  color: #9b3029;
+}
+
+.mascot-bubble.is-oops .mascot-bubble-text {
+  background-color: #f1ece4;
+  border-color: #ddd2c3;
+  box-shadow: 0 3px 0 #ddd2c3;
+  color: var(--bilio-muted);
+}
+
+/* 누를 수 있는 말풍선(홈)은 마우스를 올리면 살짝 떠오름 */
+a.mascot-bubble-text {
+  transition: transform 0.15s ease;
+}
+
+a.mascot-bubble-text:hover {
+  transform: translateY(-2px);
+}
+
+a.mascot-bubble-text:focus-visible {
+  outline: 3px solid rgba(79, 122, 75, 0.35);
+  outline-offset: 3px;
+}

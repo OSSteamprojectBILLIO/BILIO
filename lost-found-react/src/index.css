@@ -1,36 +1,48 @@
 /* =========================================
    BILIO 공통 스타일
    - Bootstrap 위에 BILIO 색과 글꼴만 덮어씀
-   - 아이보리 바탕, 흰 상자, 세이지 그린(버튼), 차분한 브라운(로고)
+   - 아이보리 바탕 + 세이지 그린 버튼 + 차분한 브라운 + 버터색 포인트
+   - 동글동글한 모서리와 아래로 살짝 깔린 그림자로 스티커처럼 보이게
    ========================================= */
 
 :root {
   /* 세이지 그린: 누를 수 있는 것(버튼, 링크, 선택됨) */
-  --bilio-main: #4f6b4c;
-  --bilio-main-dark: #3f583d;
-  --bilio-main-soft: #e3ebdd;
+  --bilio-main: #4f7a4b;
+  --bilio-main-dark: #3c5f39;
+  --bilio-main-soft: #e2eedb;
+  --bilio-main-line: #c3d9b9;
   /* 차분한 브라운: 로고와 "빌려주세요" 글 */
   --bilio-brown: #6b4f3a;
-  --bilio-brown-soft: #f1e6da;
+  --bilio-brown-soft: #f5e8da;
+  --bilio-brown-line: #e2cbb4;
+  /* 버터색: 지금 보고 있는 메뉴, 나눔 글 */
+  --bilio-butter: #ffe08a;
+  --bilio-butter-soft: #fff3c9;
+  --bilio-butter-line: #f0d77f;
   /* 아이보리 바탕 + 흰 상자 */
-  --bilio-bg: #faf7f0;
-  --bilio-text: #3a332c;
-  --bilio-muted: #6f655b;
-  --bilio-line: #e6dfd3;
-  --bilio-red: #b23a35;
+  --bilio-bg: #fffbf2;
+  --bilio-text: #3d3128;
+  --bilio-muted: #75685c;
+  --bilio-line: #eadfcf;
+  --bilio-shadow: #ebdfcb;
+  --bilio-red: #c8443c;
+  --bilio-red-soft: #fde8e4;
+
+  /* 제목용 동글동글한 글꼴 (주아체가 없으면 Pretendard) */
+  --bilio-font-cute: "Jua", "Pretendard Variable", Pretendard, sans-serif;
 
   /* Bootstrap 기본값을 BILIO 값으로 */
   --bs-body-font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --bs-body-color: var(--bilio-text);
-  --bs-primary-rgb: 79, 107, 76;
-  --bs-link-color-rgb: 79, 107, 76;
-  --bs-link-hover-color-rgb: 63, 88, 61;
+  --bs-primary-rgb: 79, 122, 75;
+  --bs-link-color-rgb: 79, 122, 75;
+  --bs-link-hover-color-rgb: 60, 95, 57;
   --bs-border-color: var(--bilio-line);
 }
 
 body {
   min-height: 100vh;
-  /* 입력칸 배경은 Bootstrap 기본(흰색) 그대로 두고, 페이지 바탕만 연한 회색 */
+  /* 입력칸 배경은 Bootstrap 기본(흰색) 그대로 두고, 페이지 바탕만 아이보리 */
   background-color: var(--bilio-bg);
   font-size: 15px;
   line-height: 1.6;
@@ -47,14 +59,16 @@ body {
 /* 푸터를 항상 화면 아래쪽에 두기 위해 본문이 남는 공간을 채움 */
 .page {
   flex: 1;
-  padding-top: 36px;
-  padding-bottom: 64px;
+  padding-top: 40px;
+  padding-bottom: 72px;
 }
 
+/* 주아체는 굵기가 하나뿐이라 font-weight를 400으로 둠 (가짜 굵게 방지) */
 .page-title {
-  font-size: 1.6rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-family: var(--bilio-font-cute);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.3;
   margin-bottom: 4px;
 }
 
@@ -63,53 +77,89 @@ body {
   margin-bottom: 0;
 }
 
-/* ---------- 버튼 (Bootstrap btn-primary 색만 바꿈) ---------- */
+/* ---------- 버튼: 동그란 알약 모양 + 아래 그림자 (누르면 쏙 들어감) ---------- */
 .btn {
-  font-weight: 600;
-  border-radius: 8px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 8px 18px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+}
+
+.btn-lg {
+  padding: 12px 24px;
+  font-size: 1rem;
 }
 
 .btn-primary {
   --bs-btn-bg: var(--bilio-main);
   --bs-btn-border-color: var(--bilio-main);
-  --bs-btn-hover-bg: var(--bilio-main-dark);
-  --bs-btn-hover-border-color: var(--bilio-main-dark);
+  --bs-btn-hover-bg: #47703f;
+  --bs-btn-hover-border-color: #47703f;
   --bs-btn-active-bg: var(--bilio-main-dark);
   --bs-btn-active-border-color: var(--bilio-main-dark);
-  --bs-btn-disabled-bg: #a5b59f;
-  --bs-btn-disabled-border-color: #a5b59f;
-  --bs-btn-focus-shadow-rgb: 79, 107, 76;
+  --bs-btn-disabled-bg: #a9bfa4;
+  --bs-btn-disabled-border-color: #a9bfa4;
+  --bs-btn-focus-shadow-rgb: 79, 122, 75;
+  box-shadow: 0 3px 0 var(--bilio-main-dark);
 }
 
 .btn-outline-primary {
   --bs-btn-color: var(--bilio-main);
+  --bs-btn-bg: #ffffff;
   --bs-btn-border-color: var(--bilio-main);
-  --bs-btn-hover-bg: var(--bilio-main);
+  --bs-btn-hover-color: var(--bilio-main-dark);
+  --bs-btn-hover-bg: var(--bilio-main-soft);
   --bs-btn-hover-border-color: var(--bilio-main);
-  --bs-btn-active-bg: var(--bilio-main-dark);
-  --bs-btn-active-border-color: var(--bilio-main-dark);
-  --bs-btn-focus-shadow-rgb: 79, 107, 76;
+  --bs-btn-active-color: var(--bilio-main-dark);
+  --bs-btn-active-bg: var(--bilio-main-soft);
+  --bs-btn-active-border-color: var(--bilio-main);
+  --bs-btn-focus-shadow-rgb: 79, 122, 75;
+  border-width: 2px;
+  box-shadow: 0 3px 0 var(--bilio-main-line);
+}
+
+.btn-primary:active,
+.btn-outline-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--bilio-main-dark);
+}
+
+.btn-primary:disabled {
+  box-shadow: none;
 }
 
 /* ---------- 입력칸 ---------- */
 .form-label {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.93rem;
   margin-bottom: 6px;
 }
 
 .form-control,
 .form-select {
-  border-radius: 8px;
-  padding: 10px 12px;
+  border: 1.5px solid var(--bilio-line);
+  border-radius: 14px;
+  padding: 11px 14px;
   font-size: 15px;
+}
+
+.form-control::placeholder {
+  color: #a89b8d;
 }
 
 .form-control:focus,
 .form-select:focus,
 .form-check-input:focus {
   border-color: var(--bilio-main);
-  box-shadow: 0 0 0 3px rgba(79, 107, 76, 0.2);
+  box-shadow: 0 0 0 4px rgba(79, 122, 75, 0.18);
+}
+
+.form-check-input {
+  border: 1.5px solid #cbbfae;
+}
+
+.form-check-input[type="checkbox"] {
+  border-radius: 6px;
 }
 
 .form-check-input:checked {
@@ -119,9 +169,12 @@ body {
 
 .form-error {
   color: var(--bilio-red);
+  background-color: var(--bilio-red-soft);
+  border-radius: 12px;
+  padding: 10px 14px;
   font-size: 0.9rem;
-  font-weight: 500;
-  margin: 12px 0 0;
+  font-weight: 600;
+  margin: 16px 0 0;
 }
 
 /* 비밀번호 보기 버튼이 있는 입력칸 */
@@ -135,15 +188,16 @@ body {
 
 .toggle-pass {
   position: absolute;
-  right: 8px;
+  right: 10px;
   top: 50%;
   transform: translateY(-50%);
   border: none;
-  background: none;
+  background: var(--bilio-bg);
+  border-radius: 999px;
   color: var(--bilio-muted);
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 4px 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 10px;
 }
 
 .toggle-pass:hover {
@@ -153,14 +207,16 @@ body {
 /* ---------- 흰 상자 (글쓰기, 상세, 로그인 등) ---------- */
 .box {
   background-color: #ffffff;
-  border: 1px solid var(--bilio-line);
-  border-radius: 12px;
+  border: 1.5px solid var(--bilio-line);
+  border-radius: 22px;
+  box-shadow: 0 4px 0 var(--bilio-shadow);
   padding: 28px;
 }
 
 @media (max-width: 575px) {
   .box {
     padding: 20px;
+    border-radius: 18px;
   }
 }
 
@@ -168,7 +224,7 @@ body {
 .popup {
   position: fixed;
   inset: 0;
-  background-color: rgba(58, 51, 44, 0.45);
+  background-color: rgba(61, 49, 40, 0.45);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -178,7 +234,8 @@ body {
 
 .popup-box {
   background-color: #ffffff;
-  border-radius: 12px;
+  border-radius: 24px;
+  box-shadow: 0 5px 0 var(--bilio-shadow);
   padding: 28px 24px 20px;
   width: 100%;
   max-width: 320px;
@@ -186,18 +243,21 @@ body {
 }
 
 .popup-box p {
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-family: var(--bilio-font-cute);
+  font-size: 1.3rem;
   margin-bottom: 18px;
 }
 
-/* ---------- F3 대여 상태 (색 점 + 글자) ---------- */
+/* ---------- F3 대여 상태 (색 점 + 글자, 알약 모양) ---------- */
 .status {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
+  padding: 2px 10px 2px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.6;
   white-space: nowrap;
 }
 
@@ -211,23 +271,45 @@ body {
 
 .status-available {
   color: #3f6b3f;
+  background-color: var(--bilio-main-soft);
 }
 
 .status-renting {
   color: #8a5a1e;
+  background-color: var(--bilio-butter-soft);
 }
 
 .status-returned {
   color: var(--bilio-muted);
+  background-color: #f1ece4;
 }
 
-/* 불러오는 중 / 오류 / 비어 있음 안내 */
+/* 불러오는 중 / 오류 / 비어 있음 안내 (빵빵이와 함께) */
 .notice {
   text-align: center;
   color: var(--bilio-muted);
-  padding: 56px 16px;
+  padding: 48px 16px;
+}
+
+.notice .mascot {
+  display: block;
+  margin: 0 auto 12px;
 }
 
 .notice-error {
   color: var(--bilio-red);
+}
+
+/* 움직임을 줄이도록 설정한 사람에게는 버튼·카드 움직임을 끔 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  .btn:active,
+  .item-card:hover {
+    transform: none !important;
+  }
 }

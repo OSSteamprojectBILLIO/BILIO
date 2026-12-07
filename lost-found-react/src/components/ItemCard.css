@@ -1,33 +1,44 @@
-/* 글 카드: 그림자 대신 얇은 테두리, 마우스를 올리면 테두리만 초록색으로 */
+/* 글 카드: 동그란 모서리 + 아래로 깔린 그림자. 마우스를 올리면 살짝 떠오름 */
 .item-card {
   display: flex;
   flex-direction: column;
   height: 100%;
   background-color: #ffffff;
-  border: 1px solid var(--bilio-line);
-  border-radius: 12px;
+  border: 1.5px solid var(--bilio-line);
+  border-radius: 20px;
+  box-shadow: 0 4px 0 var(--bilio-shadow);
   padding: 18px 18px 14px;
   color: var(--bilio-text);
   text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
 .item-card:hover {
-  border-color: var(--bilio-main);
+  border-color: var(--bilio-main-line);
+  box-shadow: 0 7px 0 var(--bilio-main-line);
+  transform: translateY(-3px);
   color: var(--bilio-text);
 }
 
 .item-card:focus-visible {
-  outline: 3px solid rgba(79, 107, 76, 0.35);
-  outline-offset: 2px;
+  outline: 3px solid rgba(79, 122, 75, 0.35);
+  outline-offset: 3px;
 }
 
+/* 급해요 글은 테두리와 그림자를 연한 빨강으로 */
 .item-card.is-urgent {
-  border-left: 4px solid var(--bilio-red);
-  padding-left: 15px;
+  border-color: #f2c6bf;
+  box-shadow: 0 4px 0 #f2c6bf;
 }
 
+.item-card.is-urgent:hover {
+  box-shadow: 0 7px 0 #f2c6bf;
+}
+
+/* 반납 완료된 글은 흐리게 */
 .item-card.is-done {
   opacity: 0.6;
+  box-shadow: none;
 }
 
 .item-card-top {
@@ -35,13 +46,14 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .item-card-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.4;
+  font-family: var(--bilio-font-cute);
+  font-weight: 400;
+  font-size: 1.22rem;
+  line-height: 1.35;
   margin-bottom: 6px;
 }
 
@@ -59,7 +71,7 @@
 .item-card-bottom {
   margin-top: auto;
   padding-top: 12px;
-  border-top: 1px dashed var(--bilio-line);
+  border-top: 1.5px dashed var(--bilio-line);
   display: flex;
   justify-content: space-between;
   gap: 12px;

@@ -4,24 +4,25 @@
 }
 
 .kakao-map-section h2 {
-  margin-bottom: 14px;
-  font-size: 20px;
-  font-weight: 700;
+  margin-bottom: 12px;
+  font-family: var(--bilio-font-cute);
+  font-size: 1.3rem;
+  font-weight: 400;
   color: var(--bilio-text);
 }
 
 .kakao-map-container {
   width: 100%;
   height: 350px;
-  border-radius: 12px;
-  border: 1px solid var(--bilio-line);
+  border-radius: 18px;
+  border: 1.5px solid var(--bilio-line);
   overflow: hidden;
 }
 
 .kakao-map-message {
   margin-top: 16px;
-  padding: 16px;
-  border-radius: 8px;
+  padding: 14px 16px;
+  border-radius: 14px;
   background: var(--bilio-bg);
   color: var(--bilio-muted);
   font-size: 14px;
@@ -42,7 +43,7 @@
   flex-direction: column;
   gap: 4px;
   padding: 12px 4px;
-  border-bottom: 1px solid var(--bilio-line);
+  border-bottom: 1.5px dashed var(--bilio-line);
 }
 
 .kakao-map-place-list li strong {

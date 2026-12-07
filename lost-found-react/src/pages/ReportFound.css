@@ -10,14 +10,14 @@
 
 .optional {
   color: var(--bilio-muted);
-  font-weight: 400;
+  font-weight: 500;
 }
 
-/* 글 유형 선택: 동그라미 대신 상자를 눌러서 고름 */
+/* 글 유형 선택: 동그라미 대신 스티커 같은 상자를 눌러서 고름 */
 .type-options {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 12px;
 }
 
 .type-option {
@@ -25,14 +25,16 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 14px 14px 12px;
-  border: 1.5px solid var(--bilio-line);
-  border-radius: 10px;
+  padding: 14px 16px 14px;
+  border: 2px solid var(--bilio-line);
+  border-radius: 18px;
+  background-color: #ffffff;
   cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .type-option:hover {
-  border-color: #c9bfae;
+  border-color: #d8cbb8;
 }
 
 /* 실제 라디오 버튼은 숨기고 (키보드로는 그대로 고를 수 있음) */
@@ -42,8 +44,16 @@
   pointer-events: none;
 }
 
+.type-option .type-option-icon {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
 .type-option strong {
-  font-size: 1rem;
+  font-family: var(--bilio-font-cute);
+  font-weight: 400;
+  font-size: 1.2rem;
 }
 
 .type-option span {
@@ -53,14 +63,19 @@
 }
 
 .type-option:focus-within {
-  outline: 3px solid rgba(79, 107, 76, 0.25);
-  outline-offset: 1px;
+  outline: 3px solid rgba(79, 122, 75, 0.25);
+  outline-offset: 2px;
 }
 
-/* 고른 유형은 그 유형의 색으로 (목록 태그와 같은 색) */
+/* 고른 유형은 그 유형의 색 + 아래 그림자 (목록 스티커와 같은 색) */
+.type-option.selected {
+  transform: translateY(-2px);
+}
+
 .type-option-borrow.selected {
   border-color: #b08968;
   background-color: var(--bilio-brown-soft);
+  box-shadow: 0 4px 0 #b08968;
 }
 
 .type-option-borrow.selected strong {
@@ -70,6 +85,7 @@
 .type-option-lend.selected {
   border-color: var(--bilio-main);
   background-color: var(--bilio-main-soft);
+  box-shadow: 0 4px 0 var(--bilio-main);
 }
 
 .type-option-lend.selected strong {
@@ -78,7 +94,8 @@
 
 .type-option-share.selected {
   border-color: #c9a94a;
-  background-color: #f6edd3;
+  background-color: var(--bilio-butter-soft);
+  box-shadow: 0 4px 0 #c9a94a;
 }
 
 .type-option-share.selected strong {
@@ -90,10 +107,11 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin-top: 22px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  background-color: #fbedea;
+  margin-top: 24px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1.5px dashed #f2c6bf;
+  background-color: var(--bilio-red-soft);
   cursor: pointer;
 }
 
@@ -118,13 +136,26 @@
 }
 
 .write-submit {
-  margin-top: 24px;
+  margin-top: 26px;
   text-align: right;
 }
 
 @media (max-width: 575px) {
   .type-options {
     grid-template-columns: 1fr;
+  }
+
+  /* 휴대폰에서는 그림·이름·설명을 한 줄로 */
+  .type-option {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 12px;
+    align-items: center;
+  }
+
+  .type-option .type-option-icon {
+    grid-row: span 2;
+    margin-bottom: 0;
   }
 
   .write-submit .btn {

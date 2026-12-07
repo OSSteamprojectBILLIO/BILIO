@@ -23,6 +23,13 @@ export const CATEGORY_ICON = {
   etc: "📦",
 };
 
+// 글쓰기 화면에서 유형을 고를 때 보여주는 그림
+export const TYPE_ICON = {
+  borrow: "🙋",
+  lend: "🤝",
+  share: "🎁",
+};
+
 // 글쓰기 화면에서 유형을 고를 때 보여주는 설명
 export const TYPE_DESC = {
   borrow: "필요한 물건을 잠깐 빌리고 싶어요",

@@ -9,25 +9,31 @@
 
 .filter-reset {
   border: none;
-  background: none;
-  padding: 0;
+  background: var(--bilio-main-soft);
+  border-radius: 999px;
+  padding: 2px 12px;
   margin-left: 10px;
-  color: var(--bilio-main);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--bilio-main-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
-/* ---------- F3-2 필터 ---------- */
+.filter-reset:hover {
+  background: var(--bilio-main-line);
+}
+
+/* ---------- F3-2 필터: 흰 쟁반 위에 칩을 올려 둔 모양 ---------- */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px 20px;
-  padding: 14px 0 18px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--bilio-line);
+  padding: 12px 14px;
+  margin-bottom: 24px;
+  background-color: #ffffff;
+  border: 1.5px solid var(--bilio-line);
+  border-radius: 20px;
 }
 
 .filter-types {
@@ -38,46 +44,50 @@
 
 .filter-chip {
   border: 1.5px solid var(--bilio-line);
-  background-color: #ffffff;
+  background-color: var(--bilio-bg);
   color: var(--bilio-muted);
   border-radius: 999px;
-  padding: 5px 14px;
+  padding: 5px 15px;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .filter-chip:hover {
-  border-color: #c9bfae;
+  border-color: #d8cbb8;
   color: var(--bilio-text);
 }
 
-/* 고른 유형은 목록 태그와 같은 색 */
+/* 고른 유형은 목록 스티커와 같은 색 + 아래 그림자 */
 .filter-chip.selected {
   background-color: var(--bilio-main);
   border-color: var(--bilio-main);
   color: #ffffff;
+  box-shadow: 0 2px 0 var(--bilio-main-dark);
 }
 
 .filter-chip-borrow.selected {
   background-color: var(--bilio-brown-soft);
   border-color: #b08968;
   color: #7a4e2d;
+  box-shadow: 0 2px 0 #b08968;
 }
 
 .filter-chip-lend.selected {
   background-color: var(--bilio-main-soft);
   border-color: var(--bilio-main);
   color: #3f5e3c;
+  box-shadow: 0 2px 0 var(--bilio-main);
 }
 
 .filter-chip-share.selected {
-  background-color: #f6edd3;
+  background-color: var(--bilio-butter-soft);
   border-color: #c9a94a;
   color: #7a5f12;
+  box-shadow: 0 2px 0 #c9a94a;
 }
 
 .filter-chip:focus-visible {
-  outline: 3px solid rgba(79, 107, 76, 0.3);
+  outline: 3px solid rgba(79, 122, 75, 0.3);
   outline-offset: 1px;
 }
 
@@ -93,7 +103,9 @@
   min-width: 150px;
   padding-top: 6px;
   padding-bottom: 6px;
+  border-radius: 999px;
   font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .filter-check {
@@ -101,7 +113,7 @@
   align-items: center;
   gap: 6px;
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
 }
