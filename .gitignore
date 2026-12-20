@@ -1,1 +1,7 @@
 .idea/
+node_modules
+
+# 비밀 값이 들어가는 환경 변수 파일 (예시는 .env.example)
+.env
+.env.*
+!.env.example
